@@ -28,7 +28,7 @@ git clone https://github.com/samer23612/Course-Recommendation-System-Web-Applica
 
 2. Navigate into project directory.
 ```bash
-cd EduGenie
+cd Course-Recommendation-System-Web-Application
 ```
 
 3. Install dependencies (this command is from node.js)
@@ -48,7 +48,7 @@ Building for production bundles/optimizes Java Script and html code. This isn't 
 
 1. Make sure you're in the root directory of the project.
 ```bash
-cd EduGenie
+cd Course-Recommendation-System-Web-Application
 ```
 
 2. Run build command.
