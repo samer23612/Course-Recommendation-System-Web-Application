@@ -1,0 +1,21 @@
+ /*
+    style.css
+    1-31-26
+
+    Style Sheet for index.html
+    Isaac C.
+*/
+
+
+ /* Centers "EduGenie" text */
+ h1 {
+     text-align: center;
+ }
+
+ /* Centers the links in the middle */
+ nav {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     gap: 40px;
+ }
