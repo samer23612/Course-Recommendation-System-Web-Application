@@ -36,7 +36,7 @@ function initialize_events() {
 
 /* Checking to see whether the document found the given elements */
 if (all_elements_found) {
-    initialize_events();
+    initialize_events(); /* Initialize button scripts if found */
 } else {
     console.error("Missing elements:", {
         username: !!username,

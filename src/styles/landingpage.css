@@ -1,0 +1,129 @@
+ /*
+  style.css
+  1-31-26
+
+  Style Sheet for index.html
+  Isaac C.
+*/
+
+ :root {
+   --accent: #e0d3bc;
+   --navbg-color: #242424AA;
+   --font-white: #ffffffff;
+   --font-black: #000000ff;
+
+   --background-color: #eeeeeee3;
+ }
+
+
+ body {
+   margin: 0px;
+   padding: 0px;
+   color: var(--font-white);
+ }
+
+ .video-background {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   overflow: hidden;
+   z-index: -1;
+ }
+
+ .video-background video {
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   min-width: 100%;
+   min-height: 100%;
+   width: auto;
+   height: auto;
+   transform: translateX(-50%) translateY(-50%);
+   object-fit: cover;
+ }
+
+
+
+ nav {
+   background-color: var(--navbg-color);
+   font-size: 20px;
+   margin: none;
+   padding: 10px 50px 10px 50px;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+ }
+
+ /* "About Us" */
+ nav h3 {}
+
+ nav .links {
+   display: flex;
+   gap: 40px;
+   align-items: center;
+ }
+
+ nav .links a {
+   color: var(--font-light);
+   text-decoration: none;
+ }
+
+ nav .links a:hover {
+   color: var(--accent);
+   text-decoration: underline;
+ }
+
+
+ .content {
+   min-height: 50vh;
+   max-height: 100vh;
+   display: flex;
+   align-items: center;
+   flex-direction: column;
+   gap: 90px;
+ }
+
+ /* Centers "EduGenie" text */
+ .content h1 {
+   margin-top: 15vh;
+   margin-bottom: 15px;
+   padding: 10px 90px 10px 90px;
+   color: black;
+   border-radius: 100px;
+   background-color: var(--background-color);
+   font-size: 100px;
+   letter-spacing: 10px;
+   font-weight: 200;
+   text-align: center;
+   filter: drop-shadow(0px 0px 40px black);
+ }
+
+ .content h2 {
+   margin-top: 15px;
+   padding: 0px 35%;
+   text-align: center;
+   text-decoration: underline;
+   filter: drop-shadow(0px 0px 10px black);
+ }
+
+
+ .content .view-courses-btn {
+   font-family: 'Times New Roman', Times, serif;
+   color: var(--font-black);
+   background-color: var(--background-color);
+   border-radius: 100px;
+   border: solid 1px;
+   padding: 10px 30px 10px 30px;
+   font-size: 25px;
+   filter: drop-shadow(0px 0px 50px black);
+   transition: all .2s ease-in-out;
+ }
+
+
+
+ .content .view-courses-btn:hover {
+   background-color: var(--accent);
+   cursor: pointer;
+ }
