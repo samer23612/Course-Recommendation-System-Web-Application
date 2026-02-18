@@ -6,43 +6,45 @@
     Isaac C.
 */
 
+import { login_email, redirect_if_loggedin } from "./firebase/firebase_auth";
 
-/* Text entries */
-const username = document.getElementById("usrname");
-const password = document.getElementById("passwrd");
+const showpass_btn = document.querySelector(".toggle");
+const form = document.querySelector("form")
 
-/* Buttons */
-const login_btn = document.getElementById("login-btn");
-const register_btn = document.getElementById("reg-btn");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
 
-const all_elements_found = username && password && login_btn && register_btn;
+/* Redirect user if they're already logged in */
+redirect_if_loggedin("/pages/dashboard");
+
+if (showpass_btn && form && email && password) initialize_page();
+else alert("Error finding elements");
 
 
 /* Initializes events of the buttons */
-function initialize_events() {
+function initialize_page() {
+   showpass_btn.addEventListener("click", togglePassword);
 
-    login_btn.addEventListener("click", (e) => {
-        e.preventDefault(); /* Prevents page from refreshing */
-        console.log(`Username :: ${username.value} Password :: ${password.value}`);
-    });
+   form.addEventListener('submit', async (e) => {
+      e.preventDefault();
 
-    register_btn.addEventListener("click", (e) => {
-        e.preventDefault(); /* Prevent page from refreshing */
-        console.log("Register Popup");
-    });
+      const in_email = email.value;
+      const in_password = password.value;
+
+      /* Login... */
+      await login_email(in_email, in_password);
+
+      redirect_if_loggedin("/pages/dashboard");
+   });
 }
 
+/* For showing and hiding password */
+function togglePassword() {
+   const input = document.getElementById("password");
+   const isHidden = input.type === "password";
 
-
-/* Checking to see whether the document found the given elements */
-if (all_elements_found) {
-    initialize_events(); /* Initialize button scripts if found */
-} else {
-    console.error("Missing elements:", {
-        username: !!username,
-        password: !!password,
-        login_btn: !!login_btn,
-        register_btn: !!register_btn
-    });
+   input.type = isHidden ? "text" : "password";
+   showpass_btn.textContent = isHidden ? "Hide" : "Show";
+   showpass_btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
 }
 

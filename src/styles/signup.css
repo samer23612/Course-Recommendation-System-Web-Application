@@ -1,0 +1,180 @@
+* {
+   box-sizing: border-box;
+}
+
+html,
+body {
+   height: 100%;
+}
+
+body {
+   margin: 0;
+   font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+   color: #ffffff;
+}
+
+/* Background */
+.page {
+   min-height: 100vh;
+   background: url("../assets/images/bg.png") center / cover no-repeat;
+   position: relative;
+}
+
+.page::before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background: rgba(0, 0, 0, 0.30);
+   z-index: 0;
+}
+
+nav {
+   display: flex;
+   height: 10vh;
+   padding: 2% 6%;
+   justify-content: space-between;
+   align-items: center;
+}
+
+nav a {
+   color: white;
+   text-decoration: none;
+}
+
+.nav-links {
+   flex: 1;
+   text-align: right;
+}
+
+.nav-links ul li {
+   list-style: none;
+   display: inline-block;
+   padding: 8px 12px;
+   position: relative;
+}
+
+.nav-links ul li a {
+   color: #fff;
+   text-decoration: none;
+   font-size: 13px;
+}
+
+/* Center content */
+.content {
+   min-height: calc(100vh - 10vh);
+   /* -10 because the nav is 10vh */
+   display: grid;
+   place-items: center;
+   padding: 20px;
+}
+
+/* Card */
+.card {
+   width: min(440px, 92vw);
+   background: rgba(255, 255, 255, 0.10);
+   border: 1px solid rgba(255, 255, 255, 0.18);
+   border-radius: 18px;
+   padding: 28px;
+   backdrop-filter: blur(10px);
+   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card h1 {
+   margin: 0 0 8px 0;
+   font-size: 28px;
+}
+
+.sub {
+   margin-bottom: 18px;
+   font-size: 14px;
+   color: rgba(255, 255, 255, 0.85);
+}
+
+/* Form */
+.form {
+   display: grid;
+   gap: 10px;
+}
+
+label {
+   font-size: 13px;
+   font-weight: 700;
+   margin-top: 6px;
+}
+
+input {
+   padding: 12px;
+   border-radius: 12px;
+   border: 1px solid rgba(255, 255, 255, 0.20);
+   background: rgba(0, 0, 0, 0.18);
+   color: #fff;
+}
+
+input::placeholder {
+   color: rgba(255, 255, 255, 0.6);
+}
+
+input:focus {
+   outline: none;
+   border-color: rgba(255, 255, 255, 0.45);
+   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+/* Checkbox */
+.checkbox {
+   display: flex;
+   gap: 8px;
+   align-items: center;
+   font-size: 13px;
+   margin-top: 10px;
+}
+
+.checkbox input {
+   width: 16px;
+   height: 16px;
+}
+
+/* Button */
+.btn {
+   margin-top: 14px;
+   padding: 12px;
+   border-radius: 14px;
+   border: none;
+   cursor: pointer;
+   font-weight: 800;
+   font-size: 14px;
+   color: #fff;
+   background: rgba(255, 255, 255, 0.20);
+}
+
+.btn:hover {
+   background: rgba(255, 255, 255, 0.28);
+}
+
+/* Footer text */
+.bottom {
+   margin-top: 12px;
+   text-align: center;
+   font-size: 13px;
+}
+
+.link {
+   color: #fff;
+   font-weight: 700;
+   text-decoration: none;
+}
+
+.link:hover {
+   text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+   .topbar {
+      padding: 18px;
+   }
+
+   .nav {
+      gap: 14px;
+   }
+}
