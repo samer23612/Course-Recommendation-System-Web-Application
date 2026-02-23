@@ -16,19 +16,19 @@ body {
 /* Full-page background (use your generated bg.png) */
 .page {
    min-height: 100vh;
-   background: url("../assets/images/bg.png") center / cover no-repeat;
-   background-color: #322d39;
+   /* background: url("../assets/images/bg.png") center / cover no-repeat; */
+   background-color: #231e29;
    /* position: relative; */
 }
 
 /* Optional dark overlay for readability */
-.page::before {
+/* .page::before {
    content: "";
    position: absolute;
    inset: 0;
    background: rgba(0, 0, 0, 0.30);
-   z-index: 0;
-}
+   z-index: -1;
+} */
 
 /* Nav bar on the top */
 
@@ -68,7 +68,7 @@ nav a {
 
 /* Centered login card */
 .content {
-   min-height: calc(100vh - 10vh);
+   min-height: calc(90vh - 10vh);
    display: grid;
    place-items: center;
    padding: 20px;
@@ -191,11 +191,11 @@ input:focus {
    font-weight: 800;
    font-size: 14px;
    color: #fff;
-   background: rgba(255, 255, 255, 0.18);
+   background: rgba(80, 193, 95, 0.888);
 }
 
 .btn:hover {
-   background: rgba(255, 255, 255, 0.25);
+   background: rgba(57, 133, 67, 0.888);
 }
 
 .bottom {

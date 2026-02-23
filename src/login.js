@@ -34,7 +34,7 @@ function initialize_page() {
       /* Login... */
       await login_email(in_email, in_password);
 
-      redirect_if_loggedin("/pages/dashboard");
+      redirect_if_loggedin("/pages/dashboard.html");
    });
 }
 

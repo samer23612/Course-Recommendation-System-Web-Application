@@ -5,28 +5,172 @@
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <link rel="stylesheet" href="/src/styles/dashboard.css">
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
    <title>Dashboard</title>
 </head>
 
 <body>
-   <div class="topbar">
-      <h1>Dashboard</h1>
-      <h3 id="status">Status</h3>
-      <button id="recommend">Get Recommendations</button>
-      <button id="logout-btn">Logout</button>
+   <nav>
+      <div class="nav-left">
+         <a href="/index.html">
+            <h2>EDU<span class="gradiant">GENIE</span></h2>
+         </a>
+      </div>
+      <div class="nav-center">
+         <a class="nav-tab active" data-tab="dashboard">Dashboard</a>
+         <a class="nav-tab" data-tab="course-browse">Courses</a>
+         <a class="nav-tab" data-tab="chatbot">Chatbot</a>
+      </div>
+      <div class="nav-right">
+         <a id="logout-btn">Logout</a>
+         <a id="theme-toggle">🌙</a>
+      </div>
+   </nav>
 
 
-   </div>
+   <div class="application">
 
-   <h2>My Courses</h2>
-   <div class="courses">
+      <!-- DASHBOARD TAB STARTS HERE -->
+      <div class="dashboard tab-content active" id="dashboard">
+
+         <h1 id="user-welcome">Welcome Back, <span class="gradiant" id="username"></span></h1>
+         <p>Continue your learning journey today.</p>
+         <div class="user-status">
+            <div class="card">
+               <h3 class="num-status">N/A</h3>
+               <p>Enrolled</p>
+            </div>
+
+            <div class="card">
+               <h3 class="num-status-card">N/A</h3>
+               <p>Completed</p>
+            </div>
+            <div class="card">
+               <h3 class="num-status-card">N/A</h3>
+               <p>Hours Learned</p>
+            </div>
+         </div>
+
+         <h2>Recommended For You</h2>
+         <p>Courses we've recommended to you!i</p>
+         <div class="courses">
+            <div class="card" id="active-course">
+               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+               <h2> Sample Course</h2>
+               <p>Lorem ipsum dolor </p>
+               <!-- <button>View</button> -->
+            </div>
+
+            <div class="card">
+               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+               <h2> Sample Course</h2>
+               <p>Lorem ipsum dolor </p>
+               <!-- <button>View</button> -->
+            </div>
+
+            <div class="card">
+               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+               <h2> Sample Course</h2>
+               <p>Lorem ipsum dolor </p>
+               <!-- <button>View</button> -->
+            </div>
+
+            <div class="card">
+               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+               <h2> Sample Course</h2>
+               <p>Lorem ipsum dolor </p>
+               <!-- <button>View</button> -->
+            </div>
+
+            <div class="card">
+               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+               <h2> Sample Course</h2>
+               <p>Lorem ipsum dolor </p>
+               <!-- <button>View</button> -->
+            </div>
 
 
-   </div>
+            <div class="card">
+               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+               <h2> Sample Course</h2>
+               <p>Lorem ipsum dolor </p>
+               <!-- <button>View</button> -->
+            </div>
 
-   <h2>Course Watch List</h2>
-   <div class="courses">
 
+         </div>
+
+         <div class="start-today">
+            <h2>Start Your Learning Journey</h2>
+            <p>You haven't enrolled in any courses yet. Browse our catalog and find the perfect course for you.</p>
+            <button class="recommend-btn">Find Courses</button>
+         </div>
+
+      </div>
+
+      <!-- COURSES TAB STARTS HERE -->
+      <div class="course-browse tab-content" id="course-browse">
+
+         <h1 id="user-welcome">Explore <span class="gradiant">Courses</span></h1>
+         <p>Discover your next learning adventure</p>
+         <div class="search-course">
+
+            <div class="search-box">
+               <input type="text" class="search" placeholder="Search courses, topics, or skills...">
+            </div>
+
+            <div class="courses">
+               <div class="card" id="active-course">
+                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+                  <h2> Sample Course</h2>
+                  <p>Lorem ipsum dolor </p>
+                  <!-- <button>View</button> -->
+               </div>
+
+               <div class="card">
+                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+                  <h2> Sample Course</h2>
+                  <p>Lorem ipsum dolor </p>
+                  <!-- <button>View</button> -->
+               </div>
+
+               <div class="card">
+                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+                  <h2> Sample Course</h2>
+                  <p>Lorem ipsum dolor </p>
+                  <!-- <button>View</button> -->
+               </div>
+
+               <div class="card">
+                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+                  <h2> Sample Course</h2>
+                  <p>Lorem ipsum dolor </p>
+                  <!-- <button>View</button> -->
+               </div>
+
+               <div class="card">
+                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+                  <h2> Sample Course</h2>
+                  <p>Lorem ipsum dolor </p>
+                  <!-- <button>View</button> -->
+               </div>
+
+
+               <div class="card">
+                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
+                  <h2> Sample Course</h2>
+                  <p>Lorem ipsum dolor </p>
+                  <!-- <button>View</button> -->
+               </div>
+
+
+            </div>
+
+         </div>
+
+      </div>
 
    </div>
 

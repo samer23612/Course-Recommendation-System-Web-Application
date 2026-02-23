@@ -16,17 +16,18 @@ body {
 /* Background */
 .page {
    min-height: 100vh;
-   background: url("../assets/images/bg.png") center / cover no-repeat;
+   /* background: url("../assets/images/bg.png") center / cover no-repeat; */
+   background-color: #231e29;
    position: relative;
 }
 
-.page::before {
+/* .page::before {
    content: "";
    position: absolute;
    inset: 0;
    background: rgba(0, 0, 0, .3);
    z-index: 0;
-}
+} */
 
 
 nav {
