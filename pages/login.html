@@ -13,28 +13,55 @@
 </head>
 
 <body>
-   <div class="page">
-      <nav>
+   <nav>
+      <div class="nav-left">
          <a href="/index.html">
-            <h2>EduGenie</h2>
+            <h2>EDU<span class="gradiant">GENIE</span></h2>
          </a>
+      </div>
+      <div class="nav-center">
+      </div>
+      <div class="nav-right">
+      </div>
+   </nav>
 
-         <div class="nav-links" id="navLinks">
-            <i class="fa-solid fa-xmark" onclick="hideMenu()" aria-label="Close menu"></i>
-            <ul>
-               <li><a href="/index.html">HOME</a></li>
-            </ul>
-         </div>
+   <div class="application">
 
-         <i class="fa-solid fa-bars" onclick="showMenu()" aria-label="Open menu"></i>
-      </nav>
+      <div class="card">
+         <form action="submit">
+            <h1>Welcome Back,</h1>
+            <p>Log in to continue using EduGenie.</p>
 
-      <main class="content">
-         <section class="card" aria-label="Login form">
+            <label for="email">E-Mail</label>
+            <div class="email-wrap">
+               <input type="email" name="" id="email">
+            </div>
+
+            <label for="email">Password</label>
+            <div class="password-wrap">
+               <input type="password" name="" id="password">
+               <a class="showpass toggle">Show</a>
+            </div>
+
+            <div class="rememberme-wrap">
+               <input type="checkbox" name="Remember Me" id="remember">
+               <label for="remember" class="remember">Remember Me</label>
+            </div>
+
+            <button id="submit">Login</button>
+
+         </form>
+
+
+
+      </div>
+
+      <!-- <div class="card" aria-label="Login form">
             <h1>Welcome back</h1>
             <p class="sub">Log in to continue using EduGenie.</p>
 
             <form class="form" action="#" method="post">
+
                <label for="email">Email</label>
                <input id="email" name="email" type="email" placeholder="you@example.com" required />
 
@@ -60,8 +87,8 @@
                   <a class="link" href="signup.html">Create one</a>
                </p>
             </form>
-         </section>
-      </main>
+         </div> -->
+
    </div>
 
    <script type="module" src="/src/login.js"></script>

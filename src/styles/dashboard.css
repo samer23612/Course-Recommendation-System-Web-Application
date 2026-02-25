@@ -326,12 +326,13 @@ nav a:hover {
 
 .search-course input {
    font-size: 15px;
-   font-weight: 800;
+   font-weight: 400;
    color: var(--text-primary);
    background-color: var(--bg-secondary);
    border: 1px solid var(--border);
    padding: 10px 20px;
    border-radius: 15px;
-   min-width: 35%;
+   width: 35%;
+   min-width: 300px;
    box-shadow: 0px 0px 35px var(--card-shadow);
 }

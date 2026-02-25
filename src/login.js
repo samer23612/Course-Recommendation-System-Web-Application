@@ -17,8 +17,8 @@ const password = document.getElementById("password");
 /* Redirect user if they're already logged in */
 redirect_if_loggedin("/pages/dashboard");
 
-if (showpass_btn && form && email && password) initialize_page();
-else alert("Error finding elements");
+initialize_page();
+// else alert("Error finding elements");
 
 
 /* Initializes events of the buttons */
