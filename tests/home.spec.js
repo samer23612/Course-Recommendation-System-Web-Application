@@ -1,2 +1,6 @@
-await page.goto('https://playwright.dev/');
-await expect(page).toHaveTitle(/Playwright/);
+import { test, expect } from '@playwright/test';
+
+test('homepage loads', async ({ page }) => {
+  await page.goto('http://localhost:5173/');
+  await expect(page).toHaveURL(/localhost:5173/);
+});
