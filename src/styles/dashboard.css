@@ -43,6 +43,7 @@
 /* ------ DOCUMENT SETTINGS ------ */
 * {
    box-sizing: border-box;
+
 }
 
 
@@ -208,6 +209,7 @@ nav a:hover {
 }
 
 .courses .card {
+   animation: fadeIn .8s ease forwards;
    color: var(--text-primary);
    box-shadow: 0px 0px 35px var(--card-shadow);
    background-color: var(--card-bg);
@@ -227,7 +229,7 @@ nav a:hover {
 }
 
 .courses .card h2 {
-   margin: 20px 0px 0px 30px;
+   margin: 20px 30px 0px 30px;
 }
 
 .courses .card p {
@@ -295,6 +297,7 @@ nav a:hover {
    justify-content: center;
    align-items: center;
    width: 100%;
+   margin: 60px 00px 60px 00px;
    border: 1px solid var(--border);
 }
 
