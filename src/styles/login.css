@@ -16,6 +16,7 @@
    --border: #8f899453;
    --border-hover: #66a4c4ae;
    --tab-active: #3535427b;
+   --error-primary: #e75050;
 }
 
 
@@ -66,8 +67,10 @@ nav {
    width: 100%;
    min-height: 10px;
    max-height: 80px;
+   /* height: 80px; */
    height: 80px;
-   padding: 2% 6%;
+   /* put this back as fixed */
+   padding: 0 6%;
 
    display: flex;
    align-items: center;
@@ -149,7 +152,7 @@ nav a {
    box-shadow: 0px 0px 20px var(--card-shadow);
    background-color: var(--card-bg);
    border-radius: 20px;
-   max-height: 500px;
+   max-height: 580px;
    width: min(100%, 500px);
    padding: 2rem;
    border: 1px solid var(--border);
@@ -165,23 +168,37 @@ nav a {
 }
 
 .card button {
+   transition: transform .3s ease-in-out;
    cursor: pointer;
    color: var(--text-primary);
    border: 1px solid var(--border);
-   /* font-weight: ; */
    border: none;
    width: 100%;
    padding: 3% 5%;
    border-radius: 10px;
-   /* margin-left: auto; */
    margin-top: 3rem;
    background-image: var(--gradiant);
+}
+
+.card button:hover {
+   transform: scale(.989);
 }
 
 
 
 
 /* FORM CONTENT */
+.status-wrap p {
+   color: var(--error-primary);
+}
+
+form {
+   margin-bottom: 30px;
+}
+
+form p {
+   text-align: left;
+}
 
 .password-wrap label {
    font-size: 13px;
@@ -249,4 +266,19 @@ form .rememberme-wrap input {
 
 .rememberme-wrap input {
    display: inline;
+}
+
+p {
+   text-align: center;
+}
+
+p a {
+   text-decoration: none;
+   color: white;
+   font-weight: 900;
+}
+
+p a:hover {
+   cursor: pointer;
+   text-decoration: underline;
 }

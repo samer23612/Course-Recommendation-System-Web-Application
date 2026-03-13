@@ -20,8 +20,6 @@ export async function register_email(email, password, display_name) {
          displayName: display_name
       });
 
-
-
       return { success: true, user: user_credentials.user.uid };
    } catch (error) {
       return { success: false, error: error };

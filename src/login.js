@@ -15,7 +15,7 @@ const email = document.getElementById("email");
 const password = document.getElementById("password");
 
 /* Redirect user if they're already logged in */
-redirect_if_loggedin("/pages/dashboard");
+redirect_if_loggedin("/pages/dashboard.html");
 
 initialize_page();
 // else alert("Error finding elements");
@@ -30,9 +30,14 @@ function initialize_page() {
 
       const in_email = email.value;
       const in_password = password.value;
+      const status = document.getElementById("status")
+
+      const result = await login_email(in_email, in_password);
 
       /* Login... */
-      await login_email(in_email, in_password);
+      if (!(result.success)) {
+         status.textContent = result.error;
+      }
 
       redirect_if_loggedin("/pages/dashboard.html");
    });

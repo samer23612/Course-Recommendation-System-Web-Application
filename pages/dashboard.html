@@ -75,14 +75,16 @@
 
          <h1 id="user-welcome">Explore <span class="gradiant">Courses</span></h1>
          <p>Discover your next learning adventure</p>
+
          <div class="search-course">
 
-            <div class="search-box">
-               <input id="search-box-course" type="text" class="search"
-                  placeholder="Search courses, topics, or skills...">
+            <input id="search-box-course" type="text" class="search" placeholder="Search courses, topics, or skills...">
+
+            <div class="filter-row">
 
                <select name="subject" id="subject-filter">
                   <option value="all">All Subjects</option>
+                  <!-- Adds all the subjects in js file -->
                </select>
 
                <select name="credithours" id="credithour-filter">
@@ -104,12 +106,38 @@
                <Button id="apply-filter">Apply</Button>
             </div>
 
-            <div class="courses" id="course-catalog">
 
-            </div>
 
          </div>
 
+         <!-- Course catalog -->
+         <div class="courses" id="course-catalog">
+
+         </div>
+
+      </div>
+
+      <!-- COURSE SCREEN STARTS HERE -->
+      <div class="course-screen tab-content" id="chatbot">
+         <p href="">-- Back To Courses</p>
+         <div class="enroll-page">
+            <div class="course-screen-information">
+               <h1>Course Name</h1>
+
+               <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam molestias, sit atque provident
+                  aliquid
+                  obcaecati voluptatum aspernatur error temporibus excepturi autem. Sequi quas reiciendis necessitatibus
+                  itaque minima corporis, illum tempora?</p>
+               <p>Subject: Credit Hours: Level:</p>
+            </div>
+
+            <div class="card">
+               <img src="/src/assets/images/campuslife.jpg" alt="">
+               <h1>Object Oriented Programming II</h1>
+               <button>Add to list</button>
+               <p>Click add to list to track this course</p>
+            </div>
+         </div>
       </div>
 
    </div>

@@ -3,7 +3,7 @@
    --gradiant: linear-gradient(90deg, rgb(133, 86, 219) 0%, rgb(87, 188, 235) 87%);
    --gradiant-hover: linear-gradient(90deg, rgb(146, 105, 220) 0%, rgb(101, 170, 202) 87%);
    --bg-primary: linear-gradient(180deg, rgba(255, 255, 255, 1) 50%, rgba(66, 66, 66, 0.17) 100%);
-   --bg-secondary: #e7e7e7;
+   --bg-secondary: #eaeaea;
    --text-primary: #1a1a2e;
    --text-secondary: #424243;
    --text-third: #908d8d;
@@ -84,6 +84,18 @@ html body {
 }
 
 
+@keyframes slideUp {
+   from {
+      opacity: .5;
+      transform: translateY(40px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
 /* Test navigation */
 
 nav {
@@ -95,8 +107,10 @@ nav {
    width: 100%;
    min-height: 10px;
    max-height: 80px;
+   /* height: 80px; */
    height: 80px;
-   padding: 2% 6%;
+   /* put this back as fixed */
+   padding: 0 6%;
 
    display: flex;
    align-items: center;
@@ -125,6 +139,13 @@ nav {
 }
 
 
+/* .nav-left:hover {
+   display: flex;
+   align-items: center;
+   flex: 1;
+} */
+
+
 #theme-toggle {
    background-color: var(--nav-secondary);
    padding: 6px 18px;
@@ -144,6 +165,7 @@ nav a {
    font-weight: 700;
    min-width: 50px;
    padding: 5px 13px;
+   transition: transform .3s ease-in-out;
    border-radius: 10px;
 }
 
@@ -154,15 +176,23 @@ nav .active {
 }
 
 
-nav a:hover {
+.nav-right a:hover {
+
    padding: 5px 13px;
    border-radius: 10px;
    background-color: var(--tab-active);
+   transform: scale(.96);
+}
+
+.nav-center a:hover {
+   padding: 5px 13px;
+   border-radius: 10px;
+   background-color: var(--tab-active);
+   transform: scale(.96);
 }
 
 
 /* ---- APP CONTENT ----*/
-
 /* The whole frame of the application */
 .application {
    padding: 10vh 10%;
@@ -200,7 +230,6 @@ nav a:hover {
    color: var(--text-primary);
    box-shadow: 0px 0px 35px var(--card-shadow);
    background-color: var(--card-bg);
-
    min-width: 0;
    border-radius: 20px;
    padding: 30px;
@@ -209,19 +238,23 @@ nav a:hover {
 }
 
 .courses .card {
-   animation: fadeIn .8s ease forwards;
+   display: flex;
+   flex-direction: column;
+   animation: slideUp 1s ease forwards;
+
    color: var(--text-primary);
-   box-shadow: 0px 0px 35px var(--card-shadow);
+   box-shadow: 0px 0px 20px var(--card-shadow);
    background-color: var(--card-bg);
+
    min-height: 75px;
-   min-width: 0;
+   width: 100%;
+   /* fills the 300px column */
+
    border-radius: 20px;
    padding: 0px 0px 30px 0px;
    border: 1px solid var(--border);
    overflow: hidden;
-
 }
-
 
 .courses .card:hover {
    cursor: pointer;
@@ -229,7 +262,9 @@ nav a:hover {
 }
 
 .courses .card h2 {
-   margin: 20px 30px 0px 30px;
+   font-size: .98rem;
+   /* keeps title from getting too big */
+   margin: 20px 30px auto 30px;
 }
 
 .courses .card p {
@@ -261,14 +296,21 @@ nav a:hover {
    border-radius: 10px 10px 0 0
 }
 
-
+/* A list of courses */
+.courses {
+   margin: 60px 00px 60px 00px;
+   display: grid;
+   justify-content: start;
+   grid-template-columns: repeat(auto-fill, minmax(280px, 400px));
+   gap: 2rem;
+   justify-content: center;
+}
 
 
 /* ------ DASHBOARD TAB ------ */
-
-
 /* The user status on the top of the page */
 .user-status {
+   justify-content: start;
    margin: 40px 00px 40px 00px;
    display: grid;
    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -276,17 +318,7 @@ nav a:hover {
    justify-content: center;
 }
 
-
-/* The list of recommended courses */
-.courses {
-   margin: 60px 00px 60px 00px;
-   display: grid;
-   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-   gap: 2em;
-}
-
-
-/* The button on the bottom the the dashboard tab */
+/* The box on the bottom the the dashboard tab */
 .start-today {
    box-shadow: 0px 0px 35px var(--card-shadow);
    background-color: var(--bg-secondary);
@@ -307,7 +339,7 @@ nav a:hover {
    color: #ffffff;
    font-weight: 900;
    border: none;
-   padding: 8px 30px;
+   padding: 10px 20px;
    border-radius: 20px;
    background-image: var(--gradiant);
    font-weight: 900;
@@ -319,23 +351,81 @@ nav a:hover {
 
 
 
+
+
+
 /* ------ COURSES TAB ------ */
 
 .search-course {
-   margin-top: 20px;
-   width: 100%;
+   margin: 20px 0px 20px 0px;
+   display: flex;
+   flex-wrap: wrap;
+   gap: 1rem;
+   flex-direction: column
+}
 
+.search-course .filter-row {
+   display: flex;
+   flex-wrap: wrap;
+   flex: 1;
+   gap: 1rem;
+   border: 1px solid var(--border);
+   background-color: var(--bg-secondary);
+   color: var(--text-primary);
+   border-radius: 15px;
+   padding: 10px 20px;
+   align-items: center;
+   box-shadow: 0px 0px 35px var(--card-shadow);
 }
 
 .search-course input {
    font-size: 15px;
+   width: 100%;
    font-weight: 400;
    color: var(--text-primary);
    background-color: var(--bg-secondary);
    border: 1px solid var(--border);
    padding: 10px 20px;
    border-radius: 15px;
-   width: 35%;
-   min-width: 300px;
+   min-width: 0;
    box-shadow: 0px 0px 35px var(--card-shadow);
+}
+
+.search-course select {
+   border: 1px solid var(--border);
+   background-color: var(--bg-secondary);
+   color: var(--text-primary);
+   border-radius: 15px;
+   padding: 10px 20px;
+   width: 120px;
+}
+
+.search-course button {
+   font-weight: 900;
+   transition: transform 0.2s ease;
+   border: 1px solid var(--border);
+   border: none;
+   padding: 10px 20px;
+   border-radius: 15px;
+   color: #ffffff;
+   cursor: pointer;
+   width: 120px;
+   box-shadow: 0px 0px 25px var(--card-shadow);
+   background-image: var(--gradiant);
+}
+
+.search-course button:hover {
+   transform: scale(.96);
+}
+
+.enroll-page {
+   display: flex;
+   gap: 1rem;
+   justify-content: space-between;
+}
+
+
+/* COURSE SCREEN */
+.course-screen-information {
+   width: 50%;
 }

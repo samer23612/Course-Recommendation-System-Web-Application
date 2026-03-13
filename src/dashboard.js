@@ -12,7 +12,6 @@ let authed_user = null;
 
 const tabs = document.querySelectorAll(".nav-tab");
 
-
 function initialize_page(user) {
    initialize_dashboard(user);
    initialize_catalog();
@@ -50,7 +49,6 @@ function initialize_catalog() {
    const level_filter = document.getElementById("level-filter");
 
    const applyfilter_btn = document.getElementById("apply-filter");
-
 
    search_course.addEventListener("input", (e) => {
       const filters = {
@@ -92,9 +90,7 @@ function initialize_catalog() {
 }
 
 
-
 function filter_courses(filters) {
-
 
    let filtered = get_course_json().all_courses;
 
@@ -133,8 +129,7 @@ function render_courses(courses) {
       card.innerHTML = `
       <img src="/src/assets/images/campuslife.jpg" alt="${course.course_title}" />
       <h2>${course.course_title}</h2>
-      <p>${course.subject} ${course.course_number}</p>
-    `;
+      <p>${course.subject} ${course.course_number}</p>`;
       container.appendChild(card);
    });
 }
