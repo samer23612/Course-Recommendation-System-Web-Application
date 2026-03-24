@@ -14,7 +14,64 @@
 </head>
 
 <body>
-   <div class="page">
+
+   <nav>
+      <div class="nav-left">
+         <a href="/index.html">
+            <h2>EDU<span class="gradiant">GENIE</span></h2>
+         </a>
+      </div>
+      <div class="nav-center">
+      </div>
+      <div class="nav-right">
+      </div>
+   </nav>
+
+   <div class="application">
+
+      <div class="card">
+
+         <form action="submit">
+
+            <h1>Welcome</h1>
+            <p>Register to continue to EduGenie.</p>
+
+            <div class="status-wrap">
+               <p id="status"></p>
+            </div>
+
+            <label for="name">Full Name</label>
+            <div class="name-wrap">
+               <input type="text" name="" id="name">
+            </div>
+
+            <label for="email">Email</label>
+            <div class="email-wrap">
+               <input type="email" name="" id="email">
+            </div>
+
+            <label for="password">Password</label>
+            <div class="password-wrap">
+               <input type="password" name="" id="password">
+               <a class="showpass toggle">Show</a>
+            </div>
+
+            <label for="password">Comfirm Password</label>
+            <div class="password-wrap">
+               <input type="password" name="" id="confirm">
+            </div>
+
+            <button id="submit">Create Account</button>
+
+         </form>
+
+         <p>Already have an account? <a href="/pages/login.html">Login</a></p>
+
+
+      </div>
+
+   </div>
+   <!-- <div class="page">
       <nav>
          <a href="index.html">
             <h2>EduGenie</h2>
@@ -62,7 +119,9 @@
             </form>
          </section>
       </main>
-   </div>
+   </div> -->
+
+
    <script type="module" src="/src/register.js"></script>
 </body>
 

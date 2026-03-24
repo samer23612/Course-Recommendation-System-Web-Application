@@ -1,9 +1,12 @@
 import { redirect_if_loggedin, register_email } from "./firebase/firebase_auth";
 
 /* User already has account redirect to dashboard!! */
-redirect_if_loggedin("./dashboard");
+redirect_if_loggedin("/pages/dashboard.html");
 
 const form = document.querySelector("form");
+const showpass_btn = document.querySelector(".toggle");
+
+showpass_btn.addEventListener("click", togglePassword);
 
 form.addEventListener("submit", async (e) => {
    e.preventDefault();
@@ -26,5 +29,17 @@ form.addEventListener("submit", async (e) => {
    }
 
    const result = await register_email(email.value, password.value, fullname.value);
-   console.log(result.error);
+   if (!result.success) {
+      const status = document.getElementById("status");
+      status.textContent = result.error;
+   }
 });
+
+function togglePassword() {
+   const input = document.getElementById("password");
+   const isHidden = input.type === "password";
+
+   input.type = isHidden ? "text" : "password";
+   showpass_btn.textContent = isHidden ? "Hide" : "Show";
+   showpass_btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+}

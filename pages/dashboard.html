@@ -53,60 +53,20 @@
             </div>
          </div>
 
-         <h2>Recommended For You</h2>
-         <p>Courses we've recommended to you!i</p>
-         <div class="courses">
-            <div class="card" id="active-course">
-               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-               <h2> Sample Course</h2>
-               <p>Lorem ipsum dolor </p>
-               <!-- <button>View</button> -->
-            </div>
-
-            <div class="card">
-               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-               <h2> Sample Course</h2>
-               <p>Lorem ipsum dolor </p>
-               <!-- <button>View</button> -->
-            </div>
-
-            <div class="card">
-               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-               <h2> Sample Course</h2>
-               <p>Lorem ipsum dolor </p>
-               <!-- <button>View</button> -->
-            </div>
-
-            <div class="card">
-               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-               <h2> Sample Course</h2>
-               <p>Lorem ipsum dolor </p>
-               <!-- <button>View</button> -->
-            </div>
-
-            <div class="card">
-               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-               <h2> Sample Course</h2>
-               <p>Lorem ipsum dolor </p>
-               <!-- <button>View</button> -->
-            </div>
-
-
-            <div class="card">
-               <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-               <h2> Sample Course</h2>
-               <p>Lorem ipsum dolor </p>
-               <!-- <button>View</button> -->
-            </div>
-
-
-         </div>
-
+         <h2>Enrolled Courses</h2>
+         <p>Courses you're currently enrolled in.</p>
          <div class="start-today">
             <h2>Start Your Learning Journey</h2>
             <p>You haven't enrolled in any courses yet. Browse our catalog and find the perfect course for you.</p>
             <button class="recommend-btn">Find Courses</button>
          </div>
+
+         <h2>Recommended For You</h2>
+         <p>Courses we've recommended to you!</p>
+         <div class="courses">
+
+         </div>
+
 
       </div>
 
@@ -115,61 +75,69 @@
 
          <h1 id="user-welcome">Explore <span class="gradiant">Courses</span></h1>
          <p>Discover your next learning adventure</p>
+
          <div class="search-course">
 
-            <div class="search-box">
-               <input type="text" class="search" placeholder="Search courses, topics, or skills...">
+            <input id="search-box-course" type="text" class="search" placeholder="Search courses, topics, or skills...">
+
+            <div class="filter-row">
+
+               <select name="subject" id="subject-filter">
+                  <option value="all">All Subjects</option>
+                  <!-- Adds all the subjects in js file -->
+               </select>
+
+               <select name="credithours" id="credithour-filter">
+                  <option value="all">All Credits</option>
+                  <option value="1">1 Credit</option>
+                  <option value="2">2 Credits</option>
+                  <option value="3">3 Credits</option>
+                  <option value="4">4 Credits</option>
+               </select>
+
+               <select id="level-filter">
+                  <option value="all">All Levels</option>
+                  <option value="introductory">Introductory</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                  <option value="graduate">Graduate</option>
+               </select>
+
+               <Button id="apply-filter">Apply</Button>
             </div>
 
-            <div class="courses">
-               <div class="card" id="active-course">
-                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-                  <h2> Sample Course</h2>
-                  <p>Lorem ipsum dolor </p>
-                  <!-- <button>View</button> -->
-               </div>
 
-               <div class="card">
-                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-                  <h2> Sample Course</h2>
-                  <p>Lorem ipsum dolor </p>
-                  <!-- <button>View</button> -->
-               </div>
-
-               <div class="card">
-                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-                  <h2> Sample Course</h2>
-                  <p>Lorem ipsum dolor </p>
-                  <!-- <button>View</button> -->
-               </div>
-
-               <div class="card">
-                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-                  <h2> Sample Course</h2>
-                  <p>Lorem ipsum dolor </p>
-                  <!-- <button>View</button> -->
-               </div>
-
-               <div class="card">
-                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-                  <h2> Sample Course</h2>
-                  <p>Lorem ipsum dolor </p>
-                  <!-- <button>View</button> -->
-               </div>
-
-
-               <div class="card">
-                  <img src="/src/assets/images/campuslife.jpg" alt="Course thumbnail" />
-                  <h2> Sample Course</h2>
-                  <p>Lorem ipsum dolor </p>
-                  <!-- <button>View</button> -->
-               </div>
-
-
-            </div>
 
          </div>
 
+         <!-- Course catalog -->
+         <div class="courses" id="course-catalog">
+
+         </div>
+
+      </div>
+
+      <!-- COURSE SCREEN STARTS HERE -->
+      <div class="course-screen tab-content" id="chatbot">
+         <p href="">-- Back To Courses</p>
+         <div class="enroll-page">
+            <div class="course-screen-information">
+               <h1>Course Name</h1>
+
+               <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam molestias, sit atque provident
+                  aliquid
+                  obcaecati voluptatum aspernatur error temporibus excepturi autem. Sequi quas reiciendis necessitatibus
+                  itaque minima corporis, illum tempora?</p>
+               <p>Subject: Credit Hours: Level:</p>
+            </div>
+
+            <div class="card">
+               <img src="/src/assets/images/campuslife.jpg" alt="">
+               <h1>Object Oriented Programming II</h1>
+               <button>Add to list</button>
+               <p>Click add to list to track this course</p>
+            </div>
+         </div>
       </div>
 
    </div>
