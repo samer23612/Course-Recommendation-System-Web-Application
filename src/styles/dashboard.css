@@ -16,13 +16,13 @@
    --border: #898585f8;
    --border-hover: #3c80d9ed;
    --tab-active: #50508f52;
+   --overlay-background: rgba(0, 0, 0, .4);
 }
 
 /* DARK MODE */
 .dark {
    --gradiant: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%);
    --gradiant-hover: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%);
-   /* --bg-primary: #1a1c21; */
    --bg-primary: linear-gradient(180deg, rgba(26, 28, 33, 1) 50%, rgb(23, 27, 35) 100%);
    --bg-secondary: #111010;
    --text-primary: #ffffff;
@@ -37,6 +37,7 @@
    --border: #8f899453;
    --border-hover: #66a4c4ae;
    --tab-active: #3535427b;
+   --overlay-background: rgba(0, 0, 0, .4);
 }
 
 
@@ -107,16 +108,10 @@ nav {
    width: 100%;
    min-height: 10px;
    max-height: 80px;
-   /* height: 80px; */
    height: 80px;
-   /* put this back as fixed */
    padding: 0 6%;
-
    display: flex;
    align-items: center;
-
-
-   /* box-sizing: border-box; */
    z-index: 2;
 }
 
@@ -197,6 +192,7 @@ nav .active {
 .application {
    padding: 10vh 10%;
    color: var(--text-secondary);
+   position: relative;
 }
 
 /* Like the "welcome back" */
@@ -416,16 +412,4 @@ nav .active {
 
 .search-course button:hover {
    transform: scale(.96);
-}
-
-.enroll-page {
-   display: flex;
-   gap: 1rem;
-   justify-content: space-between;
-}
-
-
-/* COURSE SCREEN */
-.course-screen-information {
-   width: 50%;
 }

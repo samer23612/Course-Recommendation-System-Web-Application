@@ -1,0 +1,28 @@
+.popup {
+  display: none;
+  position: fixed;
+  background-color: var(--overlay-background);
+  backdrop-filter: blur(8px);
+  width: 100vw;
+  height: 100vh;
+  z-index: 3;
+}
+
+
+.popup.active {
+  display: block;
+}
+
+
+.enroll-page {
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+
+/* COURSE SCREEN */
+.course-screen-information {
+  display: block;
+  flex-direction: column;
+  width: 45%;
+}
