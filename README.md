@@ -18,9 +18,9 @@ Make sure you have the following requirements installed on your computer.
 - [Git](https://git-scm.com/install/windows) - For cloning the repo and pushing changes.
 - [NodeJS](https://nodejs.org/en/download/current) - For handling project dependencies.
 - [VSCode](https://code.visualstudio.com/) - Or some other code editor for navigating project.
-- FIREBASE CLI Installed from node js from the following command.
+- Firebase Cli Installed from node js from the following command.
 ```bash
-npm install firebase-tools
+npm install -g firebase-tools
 ```
 
 **Setup Project**
