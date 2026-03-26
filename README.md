@@ -18,6 +18,10 @@ Make sure you have the following requirements installed on your computer.
 - [Git](https://git-scm.com/install/windows) - For cloning the repo and pushing changes.
 - [NodeJS](https://nodejs.org/en/download/current) - For handling project dependencies.
 - [VSCode](https://code.visualstudio.com/) - Or some other code editor for navigating project.
+- FIREBASE CLI Installed from node js from the following command.
+```bash
+npm install firebase-tools
+```
 
 **Setup Project**
 
@@ -40,6 +44,12 @@ npm install
 ```bash
 npm run dev
 ```
+
+5. If you want to enable firebase features such as authenication you'll need to run the emulators.
+```bash
+firebase emulators:start
+```
+
 Click the link from the output of the command or type http://localhost:5173 into your browsers address bar as this is where [vite](https://vite.dev/guide/) (installed with npm) hosts your dev server.
 
 # Building for production
