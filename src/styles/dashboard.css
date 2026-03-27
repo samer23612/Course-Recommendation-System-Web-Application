@@ -1,9 +1,9 @@
 /* LIGHT MODE */
 :root {
-   --gradiant: linear-gradient(90deg, rgb(133, 86, 219) 0%, rgb(87, 188, 235) 87%);
+   --gradiant: linear-gradient(90deg, rgb(80, 84, 187) 0%, rgba(73, 154, 191, 1) 87%);
    --gradiant-hover: linear-gradient(90deg, rgb(146, 105, 220) 0%, rgb(101, 170, 202) 87%);
    --bg-primary: linear-gradient(180deg, rgba(255, 255, 255, 1) 50%, rgba(66, 66, 66, 0.17) 100%);
-   --bg-secondary: #eaeaea;
+   --bg-secondary: #f9f9f9;
    --text-primary: #1a1a2e;
    --text-secondary: #424243;
    --text-third: #908d8d;
@@ -16,19 +16,20 @@
    --border: #898585f8;
    --border-hover: #3c80d9ed;
    --tab-active: #50508f52;
-   --overlay-background: rgba(0, 0, 0, .4);
+   --overlay-background: rgba(255, 255, 255, 0.6);
 }
 
 /* DARK MODE */
 .dark {
-   --gradiant: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%);
+   /* --gradiant: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%); */
+   --gradiant: linear-gradient(90deg, rgb(80, 84, 187) 0%, rgba(73, 154, 191, 1) 87%);
    --gradiant-hover: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%);
    --bg-primary: linear-gradient(180deg, rgba(26, 28, 33, 1) 50%, rgb(23, 27, 35) 100%);
-   --bg-secondary: #111010;
+   --bg-secondary: #171616;
    --text-primary: #ffffff;
    --text-secondary: #e1e1e1;
    --text-third: #979595;
-   --accent: #525766;
+   --accent: #84a9fa;
    --accent-hover: #5e6782;
    --card-bg: #161619;
    --card-shadow: rgba(0, 0, 0, 0.4);
@@ -44,7 +45,6 @@
 /* ------ DOCUMENT SETTINGS ------ */
 * {
    box-sizing: border-box;
-
 }
 
 
@@ -190,7 +190,8 @@ nav .active {
 /* ---- APP CONTENT ----*/
 /* The whole frame of the application */
 .application {
-   padding: 10vh 10%;
+   padding: 10vh clamp(1rem, 5%, 10%);
+   /* padding: 10vh 10%; */
    color: var(--text-secondary);
    position: relative;
 }
@@ -234,16 +235,15 @@ nav .active {
 }
 
 .courses .card {
+   animation: slideUp 1s ease forwards;
+
    display: flex;
    flex-direction: column;
-   animation: slideUp 1s ease forwards;
 
    color: var(--text-primary);
    box-shadow: 0px 0px 20px var(--card-shadow);
    background-color: var(--card-bg);
 
-   min-height: 75px;
-   width: 100%;
    /* fills the 300px column */
 
    border-radius: 20px;
@@ -252,9 +252,17 @@ nav .active {
    overflow: hidden;
 }
 
+.courses .card img {
+   width: 100%;
+   height: 200px;
+   object-fit: cover;
+   border-radius: 10px 10px 0 0;
+}
+
 .courses .card:hover {
+   transition: ease-in-out .3s all;
    cursor: pointer;
-   border: 1px solid var(--border-hover);
+   border: .6px solid var(--border-hover);
 }
 
 .courses .card h2 {
@@ -263,11 +271,45 @@ nav .active {
    margin: 20px 30px auto 30px;
 }
 
+
 .courses .card p {
    font-weight: 400;
-   margin: 0px 0px 0px 30px;
+   margin: 10px 0px 0px 30px;
    color: var(--text-third);
 }
+
+
+
+.courses .card ul {
+   display: flex;
+   gap: 1rem;
+   list-style: none;
+   margin: 20px 30px auto 30px;
+   padding: 0;
+}
+
+
+.courses .card a {
+   font-weight: 500;
+   text-align: center;
+   margin-top: 40px;
+   margin: 40px 30px 10px 30px;
+   border-radius: 10px;
+   padding: 8px;
+   color: var(--accent);
+}
+
+.courses .card a:hover {
+   cursor: pointer;
+   transition: ease-in-out .2s all;
+   background-color: rgba(125, 109, 203, 0.112);
+}
+
+.courses .card a .fa-solid.fa-angle-right {
+   margin-left: 4px;
+}
+
+
 
 .card button {
    border: 1px solid var(--border);
@@ -285,21 +327,17 @@ nav .active {
    background: var(--gradiant-hover);
 }
 
-.card img {
-   width: 100%;
-   height: 140px;
-   object-fit: cover;
-   border-radius: 10px 10px 0 0
-}
+
 
 /* A list of courses */
 .courses {
    margin: 60px 00px 60px 00px;
    display: grid;
    justify-content: start;
-   grid-template-columns: repeat(auto-fill, minmax(280px, 400px));
+   /* grid-template-columns: repeat(auto-fill, minmax(280px, 400px)); */
+   grid-template-columns: repeat(auto-fill, minmax(290px, 2fr));
    gap: 2rem;
-   justify-content: center;
+   /* justify-content: center; */
 }
 
 
@@ -371,7 +409,7 @@ nav .active {
    border-radius: 15px;
    padding: 10px 20px;
    align-items: center;
-   box-shadow: 0px 0px 35px var(--card-shadow);
+   box-shadow: 0px 0px 4px var(--card-shadow);
 }
 
 .search-course input {
@@ -384,7 +422,7 @@ nav .active {
    padding: 10px 20px;
    border-radius: 15px;
    min-width: 0;
-   box-shadow: 0px 0px 35px var(--card-shadow);
+   box-shadow: 0px 0px 4px var(--card-shadow);
 }
 
 .search-course select {
@@ -406,7 +444,7 @@ nav .active {
    color: #ffffff;
    cursor: pointer;
    width: 120px;
-   box-shadow: 0px 0px 25px var(--card-shadow);
+   box-shadow: 0px 0px 5px var(--card-shadow);
    background-image: var(--gradiant);
 }
 

@@ -10,6 +10,8 @@
 
    <link rel="stylesheet" href="/src/styles/dashboard.css">
    <link rel="stylesheet" href="/src/styles/dashboardpopup.css">
+   <script src="https://kit.fontawesome.com/0189f52677.js" crossorigin="anonymous"></script>
+
    <title>Dashboard</title>
 </head>
 
@@ -17,39 +19,53 @@
    <nav>
       <div class="nav-left">
          <a href="/index.html">
-            <h2>EDU<span class="gradiant">GENIE</span></h2>
+            <h2><span class="gradiant"><i class="fa-solid fa-wand-magic-sparkles"></i></span> EDU<span
+                  class="gradiant">GENIE</span></h2>
          </a>
       </div>
       <div class="nav-center">
-         <a class="nav-tab active" data-tab="dashboard">Dashboard</a>
-         <a class="nav-tab" data-tab="course-browse">Courses</a>
-         <a class="nav-tab" data-tab="chatbot">Chatbot</a>
+         <a class="nav-tab active" data-tab="dashboard"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
+         <a class="nav-tab" data-tab="course-browse"><i class="fa-solid fa-book-open"></i> Courses</a>
+         <!-- <a class="nav-tab" data-tab="chatbot"><i class="fa-solid fa-comment"></i> Get Recommendation</a> -->
       </div>
       <div class="nav-right">
-         <a id="logout-btn">Logout</a>
          <a id="theme-toggle">🌙</a>
+         <a id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
       </div>
    </nav>
 
    <!-- COURSE SCREEN STARTS HERE THIS WILL GET OVERLAYED -->
-   <div class="popup active" id="">
-      <button href="">← Back To Courses</button>
+   <div class="popup" id="popup">
+      <a href="" id="back-course">← Back To Courses</a>
 
-      <div class="course-screen-information">
-         <h1>Course Name</h1>
+      <div class="preview-content">
+         <div class="preview-information text">
+            <ul class="user-course-stats">
+               <li><i class="fa-solid fa-spinner"></i> Enrolled</li>
+               <li><i class="fa-solid fa-check"></i> Complete</li>
+               <li><i class="fa-solid fa-x"></i> Incomplete</li>
+               <li><i class="fa-solid fa-brain"></i> Beginner</li>
+            </ul>
+            <h1 id="popup-course-name">Course Name</h1>
 
-         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam molestias, sit atque provident
-            aliquid
-            obcaecati voluptatum aspernatur error temporibus excepturi autem. Sequi quas reiciendis necessitatibus
-            itaque minima corporis, illum tempora?</p>
-         <p>Subject: Credit Hours: Level:</p>
-      </div>
+            <p id="popup-course-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam molestias, sit
+               atque
+               provident
+               aliquid
+               obcaecati voluptatum aspernatur error temporibus excepturi autem. Sequi quas reiciendis necessitatibus
+               itaque minima corporis, illum tempora?</p>
+            <ul class="popup-course-stats">
+               <li id="popup-course-subject"></li>
+               <li id="popup-course-hours"> 4 Credit Hours</li>
+            </ul>
+         </div>
 
-      <div class="card">
-         <img src="/src/assets/images/campuslife.jpg" alt="">
-         <h1>Object Oriented Programming II</h1>
-         <button>Enroll</button>
-         <p>Click add to list to track this course.</p>
+         <div class="preview-information card">
+            <img src="/src/assets/images/campuslife.jpg" alt="">
+            <h1 id="popup-course-name"></h1>
+            <button class="view-course-btn">Enroll <i class="fa-solid fa-angle-right"></i></button>
+            <p>Click add to list to track this course.</p>
+         </div>
       </div>
    </div>
 
@@ -58,21 +74,26 @@
       <!-- DASHBOARD TAB STARTS HERE -->
       <div class="dashboard tab-content active" id="dashboard">
 
-         <h1 id="user-welcome">Welcome Back, <span class="gradiant" id="username"></span></h1>
+         <h1 id="user-welcome">Welcome Back, <span class="gradiant" id="username"> </span></h1>
          <p>Continue your learning journey today.</p>
+
          <div class="user-status">
+
             <div class="card">
-               <h3 class="num-status">N/A</h3>
+               <i class="fa-solid fa-book-open"></i>
+               <h3 class="num-status">0</h3>
                <p>Enrolled</p>
             </div>
 
             <div class="card">
-               <h3 class="num-status-card">N/A</h3>
+               <i class="fa-solid fa-check"></i>
+               <h3 class="num-status-card">0</h3>
                <p>Completed</p>
             </div>
             <div class="card">
-               <h3 class="num-status-card">N/A</h3>
-               <p>Hours Learned</p>
+               <i class="fa-solid fa-clock"></i>
+               <h3 class="num-status-card">0</h3>
+               <p>Credit Hours Earned</p>
             </div>
          </div>
 
@@ -143,6 +164,7 @@
    </div>
 
    <script type="module" src="/src/dashboard.js"></script>
+   <script type="module" src="/src/courselist.js"></script>
 </body>
 
 </html>
