@@ -7,22 +7,21 @@
    --text-primary: #1a1a2e;
    --text-secondary: #424243;
    --text-third: #908d8d;
-   --accent: #525766;
+   --accent: #778ee7;
    --accent-hover: #5e6782;
    --card-bg: #f5f2f2;
    --card-shadow: rgba(0, 0, 0, 0.541);
    --nav-bg: rgba(255, 255, 255, 0.663);
    --nav-secondary: rgba(53, 52, 52, 0.978);
    --border: #898585f8;
-   --border-hover: #3c80d9ed;
+   --border-hover: #a32cf8;
    --tab-active: #50508f52;
    --overlay-background: rgba(255, 255, 255, 0.6);
 }
 
 /* DARK MODE */
-.dark {
-   /* --gradiant: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%); */
-   --gradiant: linear-gradient(90deg, rgb(80, 84, 187) 0%, rgba(73, 154, 191, 1) 87%);
+/* .dark { 
+ --gradiant: linear-gradient(90deg, rgb(80, 84, 187) 0%, rgba(73, 154, 191, 1) 87%);
    --gradiant-hover: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%);
    --bg-primary: linear-gradient(180deg, rgba(26, 28, 33, 1) 50%, rgb(23, 27, 35) 100%);
    --bg-secondary: #171616;
@@ -37,6 +36,27 @@
    --nav-secondary: rgba(77, 77, 77, 0.438);
    --border: #8f899453;
    --border-hover: #66a4c4ae;
+   --tab-active: #3535427b;
+   --overlay-background: rgba(0, 0, 0, .4);
+} */
+
+.dark {
+   /* --gradiant: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%); */
+   --gradiant: linear-gradient(90deg, rgb(80, 84, 187) 0%, rgba(73, 154, 191, 1) 87%);
+   --gradiant-hover: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%);
+   --bg-primary: linear-gradient(180deg, rgb(12, 12, 12) 50%, rgb(24, 24, 24) 100%);
+   --bg-secondary: #171616;
+   --text-primary: #ffffff;
+   --text-secondary: #e1e1e1;
+   --text-third: #979595;
+   --accent: #8498fa;
+   --accent-hover: #5e6782;
+   --card-bg: #171616;
+   --card-shadow: rgba(0, 0, 0, 0.4);
+   --nav-bg: rgba(16, 12, 26, 0.248);
+   --nav-secondary: rgba(77, 77, 77, 0.438);
+   --border: #74748547;
+   --border-hover: #738fe3c2;
    --tab-active: #3535427b;
    --overlay-background: rgba(0, 0, 0, .4);
 }
@@ -248,7 +268,7 @@ nav .active {
 
    border-radius: 20px;
    padding: 0px 0px 30px 0px;
-   border: 1px solid var(--border);
+   border: 1.3px solid var(--border);
    overflow: hidden;
 }
 
@@ -260,9 +280,9 @@ nav .active {
 }
 
 .courses .card:hover {
-   transition: ease-in-out .3s all;
+   transition: ease-in-out .2s all;
    cursor: pointer;
-   border: .6px solid var(--border-hover);
+   border: 1.3px solid var(--border-hover);
 }
 
 .courses .card h2 {
@@ -331,7 +351,7 @@ nav .active {
 
 /* A list of courses */
 .courses {
-   margin: 60px 00px 60px 00px;
+   margin: 30px 00px 60px 00px;
    display: grid;
    justify-content: start;
    /* grid-template-columns: repeat(auto-fill, minmax(280px, 400px)); */

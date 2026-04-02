@@ -1,22 +1,22 @@
 :root {
-   --gradiant: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%);
+   /* --gradiant: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%); */
+   --gradiant: linear-gradient(90deg, rgb(80, 84, 187) 0%, rgba(73, 154, 191, 1) 87%);
    --gradiant-hover: linear-gradient(90deg, rgba(104, 66, 173, 1) 0%, rgba(73, 154, 191, 1) 87%);
-   /* --bg-primary: #1a1c21; */
-   --bg-primary: linear-gradient(180deg, rgba(26, 28, 33, 1) 50%, rgb(23, 27, 35) 100%);
-   --bg-secondary: #111010;
+   --bg-primary: linear-gradient(180deg, rgb(12, 12, 12) 50%, rgb(24, 24, 24) 100%);
+   --bg-secondary: #171616;
    --text-primary: #ffffff;
    --text-secondary: #e1e1e1;
    --text-third: #979595;
-   --accent: #525766;
+   --accent: #8498fa;
    --accent-hover: #5e6782;
-   --card-bg: #161619;
+   --card-bg: #171616;
    --card-shadow: rgba(0, 0, 0, 0.4);
-   --nav-bg: rgba(46, 46, 60, 0.19);
+   --nav-bg: rgba(16, 12, 26, 0.248);
    --nav-secondary: rgba(77, 77, 77, 0.438);
-   --border: #8f899453;
-   --border-hover: #66a4c4ae;
+   --border: #74748547;
+   --border-hover: #738fe3c2;
    --tab-active: #3535427b;
-   --error-primary: #e75050;
+   --overlay-background: rgba(0, 0, 0, .4);
 
 }
 

@@ -8,19 +8,31 @@
 */
 
 import { signInWithEmailAndPassword, onAuthStateChanged, signOut, createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
-import { fb_auth } from "./firebase_init";
+import { fb_auth, fb_firestore } from "./firebase_init";
+import { setDoc, doc } from "firebase/firestore";
 
 /* Register a user with a give email and password */
 export async function register_email(email, password, display_name) {
    try {
       const user_credentials = await createUserWithEmailAndPassword(fb_auth, email, password);
 
+
       /* Set users display name */
       await updateProfile(user_credentials.user, {
          displayName: display_name
       });
 
-      return { success: true, user: user_credentials.user.uid };
+      /* Add user to DB */
+      await setDoc(doc(fb_firestore, "users", user_credentials.user.uid), {
+         dislayname: display_name,
+         email: email,
+         profile: {
+            major: "",
+            year: ""
+         }
+      });
+
+      return { success: true, user: user_credentials };
    } catch (error) {
       return { success: false, error: error };
    }
