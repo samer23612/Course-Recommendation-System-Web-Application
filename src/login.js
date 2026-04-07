@@ -23,6 +23,7 @@ initialize_page();
 
 /* Initializes events of the buttons */
 function initialize_page() {
+
    showpass_btn.addEventListener("click", togglePassword);
 
    form.addEventListener('submit', async (e) => {

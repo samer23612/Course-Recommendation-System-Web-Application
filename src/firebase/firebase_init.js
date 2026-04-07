@@ -26,7 +26,6 @@ const fb_config = {
 
 /* Initialize application and link to Firebase Console */
 const fb_app = initializeApp(fb_config);
-
 export const fb_auth = getAuth(fb_app);
 export const fb_firestore = getFirestore(fb_app);
 
