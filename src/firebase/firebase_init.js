@@ -8,7 +8,7 @@
 
 import { initializeApp } from "firebase/app";
 import { getAuth, connectAuthEmulator } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 
 /* This is safe to expose to client but NEED to write security rules */
 /* TODO: Setup security rules for Firestore */
@@ -26,11 +26,13 @@ const fb_config = {
 
 /* Initialize application and link to Firebase Console */
 const fb_app = initializeApp(fb_config);
-
 export const fb_auth = getAuth(fb_app);
 export const fb_firestore = getFirestore(fb_app);
 
-console.log("Initialized Firebase!");
-
 /* Used for testing remove for proudction */
 connectAuthEmulator(fb_auth, "http://localhost:9099");
+connectFirestoreEmulator(fb_firestore, "localhost", 8080);
+
+console.log("Initialized Firebase!");
+console.log(fb_firestore._settings.host);
+

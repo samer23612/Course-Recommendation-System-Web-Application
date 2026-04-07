@@ -1,10 +1,14 @@
 import { redirect_if_loggedin, register_email } from "./firebase/firebase_auth";
+import { fb_firestore } from "./firebase/firebase_init";
+import { add_user } from "./firebase/firebase_store";
 
-/* User already has account redirect to dashboard!! */
+/* User already loggedin? redirect to dashboard!! */
 redirect_if_loggedin("/pages/dashboard.html");
 
 const form = document.querySelector("form");
 const showpass_btn = document.querySelector(".toggle");
+
+console.log(fb_firestore._settings.host);
 
 showpass_btn.addEventListener("click", togglePassword);
 
@@ -29,6 +33,7 @@ form.addEventListener("submit", async (e) => {
    }
 
    const result = await register_email(email.value, password.value, fullname.value);
+
    if (!result.success) {
       const status = document.getElementById("status");
       status.textContent = result.error;

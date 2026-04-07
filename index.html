@@ -6,7 +6,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>EduGenie - Course Recommendation System</title>
 
-   <link rel="stylesheet" href="src/styles/style.css" />
+   <link rel="stylesheet" href="./src/styles/style.css" />
    <link rel="preconnect" href="https://fonts.googleapis.com" />
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
@@ -15,45 +15,43 @@
 
 <body>
    <section class="header">
-
-
-
       <!-- Background Video -->
-      <div class="video-container">
-         <nav>
-            <a href="/index.html">
-               <h2>EduGenie</h2>
-            </a>
+      <video autoplay muted loop playsinline class="bg-video">
+         <source src="./src/assets/images/v1.mp4" type="video/mp4" />
+         Your browser does not support the video tag.
+      </video>
 
-            <div class="nav-links" id="navLinks">
-               <i class="fa-solid fa-xmark" onclick="hideMenu()" aria-label="Close menu"></i>
-               <ul>
-                  <li><a href="pages/login.html">LOGIN</a></li>
-               </ul>
-            </div>
+      <!-- Blue Overlay -->
+      <div class="overlay"></div>
 
-            <i class="fa-solid fa-bars" onclick="showMenu()" aria-label="Open menu"></i>
-         </nav>
+      <nav>
+         <a href="index.html" class="logo-text">
+            <h2>EDU<span class="gradiant">GENIE</span></h2>
+         </a>
 
-         <div class="overlay"></div>
-         <video autoplay muted loop playsinline class="bg-video">
-            <source src="/src/assets/images/v1.mp4" type="video/mp4" />
-         </video>
-      </div>
+         <div class="nav-links" id="navLinks">
+            <i class="fa-solid fa-xmark" onclick="hideMenu()" aria-label="Close menu"></i>
+            <ul>
+               <!-- <li><a href="./pages/.html">ABOUT</a></li> -->
+               <li><a href="./pages/login.html">LOGIN</a></li>
+            </ul>
+         </div>
 
-
-
+         <i class="fa-solid fa-bars" onclick="showMenu()" aria-label="Open menu"></i>
+      </nav>
 
       <div class="text-box">
          <h1>Welcome to EduGenie</h1>
          <p>Your personalized course recommendation system.</p>
-         <a href="/pages/signup.html" class="hero-btn">Get Started!</a>
+         <a href="./pages/signup.html" class="hero-btn">Get Started</a>
       </div>
    </section>
 
+
    <!------course------>
    <section class="course">
-      <h1>Unlock Your Potential With Intelligent Learning</h1>
+      <h1>What EduGenie Does For You</h1>
+      <p>Unlock Your Potential With Intelligent Learning</p>
 
       <div class="row">
          <div class="course-col">
@@ -75,28 +73,28 @@
 
    <!------campus------>
    <section class="campus">
-      <h1>Subjects We Offer</h1>
-      <p></p>
+      <h1>Courses We Offer</h1>
+      <p>Take the Quiz to Find Which Courses Support Your Learning Goals</p>
 
       <div class="row">
-         <div class="campus-col">
-            <img src="src/assets/images/Newyork.png" alt="New York campus" />
+         <div class="campus-col cs-img">
+            <img src="./src/assets/images/computerscience.jpg" alt="Computer Science" />
             <div class="layer">
-               <h3>LONDON</h3>
+               <h3>Computer Science</h3>
             </div>
          </div>
 
          <div class="campus-col">
-            <img src="src/assets/images/Newyork.png" alt="New York campus" />
+            <img src="./src/assets/images/spanish.jpg" alt="Spanish" />
             <div class="layer">
-               <h3>NEW YORK</h3>
+               <h3>Spanish</h3>
             </div>
          </div>
 
          <div class="campus-col">
-            <img src="src/assets/images/barcelona.png" alt="Barcelona campus" />
+            <img src="./src/assets/images/english.jpg" alt="English" />
             <div class="layer">
-               <h3>BARCELONA</h3>
+               <h3>English</h3>
             </div>
          </div>
       </div>
@@ -104,26 +102,38 @@
 
    <!------Facilities------>
    <section class="facilities">
-      <h1>Our Facilities</h1>
-      <p>Unlock Your Potential With Intelligent Learning</p>
+      <h1>Our Resources</h1>
+      <p>Match Your Learning Goals With Our Resources</p>
 
       <div class="row">
          <div class="facilities-col">
-            <img src="src/assets/images/library.png" alt="Library" />
-            <h3>World Class Library</h3>
-            <p>Unlock Your Potential With Intelligent Learning</p>
+            <img src="./src/assets/images/library.png" alt="Library" />
+            <h3>
+               <center>World Class Library</center>
+            </h3>
+            <p>
+               <center>Unlock Your Potential With Intelligent Learning</center>
+            </p>
          </div>
 
          <div class="facilities-col">
-            <img src="src/assets/images/playground.png" alt="Playground" />
-            <h3>Modern Learning Spaces</h3>
-            <p>Unlock Your Potential With Intelligent Learning</p>
+            <img src="./src/assets/images/campuslife.jpg" alt="Playground" />
+            <h3>
+               <center>Modern Learning Spaces</center>
+            </h3>
+            <p>
+               <center>Unlock Your Potential With Intelligent Learning</center>
+            </p>
          </div>
 
          <div class="facilities-col">
-            <img src="src/assets/images/cafeteria.png" alt="Cafeteria" />
-            <h3>Supportive Community</h3>
-            <p>Unlock Your Potential With Intelligent Learning</p>
+            <img src="./src/assets/images/learningspace.png" alt="Cafeteria" />
+            <h3>
+               <center>Supportive Community</center>
+            </h3>
+            <p>
+               <center>Unlock Your Potential With Intelligent Learning</center>
+            </p>
          </div>
       </div>
    </section>
@@ -135,7 +145,7 @@
 
       <div class="row">
          <div class="testimonial-col">
-            <img src="src/assets/images/std1.png" alt="Student Jane Doe" />
+            <img src="./src/assets/images/std2.png" alt="Student Jane Doe" />
             <div>
                <p>Unlock Your Potential With Intelligent Learning</p>
                <h3>Jane Doe</h3>
@@ -148,7 +158,7 @@
          </div>
 
          <div class="testimonial-col">
-            <img src="src/assets/images/std1.png" alt="Student John Smith" />
+            <img src="./src/assets/images/std1.png" alt="Student John Smith" />
             <div>
                <p>Unlock Your Potential With Intelligent Learning</p>
                <h3>John Smith</h3>
@@ -164,7 +174,7 @@
 
    <!------- Footer -------->
    <section class="footer">
-      <h4>About Us</h4>
+      <h1><b>About Us</b></h1>
       <p>
          Reach out to us to learn more about how<br />
          EduGenie can help better your education
@@ -176,8 +186,16 @@
       </div>
    </section>
 
-   <script src="/src/index.js"></script>
-   <script type="module" src="/src/firebase/firebase_init.js"></script>
+   <script>
+      var navLinks = document.getElementById("navLinks");
+
+      function showMenu() {
+         navLinks.style.right = "0";
+      }
+      function hideMenu() {
+         navLinks.style.right = "-200px";
+      }
+   </script>
 </body>
 
 </html>
