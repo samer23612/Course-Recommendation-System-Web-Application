@@ -7,6 +7,8 @@ require_login((user) => {
    initialize_page(user);
 });
 
+
+
 let authed_user = null;
 
 const tabs = document.querySelectorAll(".nav-tab");
@@ -39,19 +41,19 @@ function initialize_dashboard(user) {
       document.body.classList.toggle("dark");
       theme_toggle.innerHTML = document.body.classList.contains("dark") ? "☀️" : "🌙";
    });
-}
 
 
-function setup_tabs() {
-   tabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-         // switch active tab
-         tabs.forEach(t => t.classList.remove("active"));
-         tab.classList.add("active");
+   function setup_tabs() {
+      tabs.forEach(tab => {
+         tab.addEventListener("click", () => {
+            // switch active tab
+            tabs.forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
 
-         // switch content
-         document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
-         document.querySelector(`#${tab.dataset.tab}`).classList.add("active");
+            // switch content
+            document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+            document.querySelector(`#${tab.dataset.tab}`).classList.add("active");
+         });
       });
-   });
+   }
 }

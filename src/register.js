@@ -1,14 +1,10 @@
 import { redirect_if_loggedin, register_email } from "./firebase/firebase_auth";
-import { fb_firestore } from "./firebase/firebase_init";
-import { add_user } from "./firebase/firebase_store";
 
 /* User already loggedin? redirect to dashboard!! */
-redirect_if_loggedin("/pages/dashboard.html");
+// redirect_if_loggedin("/pages/dashboard.html");
 
 const form = document.querySelector("form");
 const showpass_btn = document.querySelector(".toggle");
-
-console.log(fb_firestore._settings.host);
 
 showpass_btn.addEventListener("click", togglePassword);
 
@@ -19,7 +15,9 @@ form.addEventListener("submit", async (e) => {
    const email = document.getElementById("email");
    const password = document.getElementById("password");
    const confirm_pass = document.getElementById("confirm");
+   const status = document.getElementById("status");
 
+   // validation
    if (fullname.value.length > 30) {
       alert("Full name too long!");
       fullname.value = "";
@@ -27,18 +25,28 @@ form.addEventListener("submit", async (e) => {
    }
 
    if (password.value !== confirm_pass.value) {
-      alert("Password don't match!");
-      confirm_pass.vlaue = "";
+      alert("Passwords don't match!");
+      confirm_pass.value = "";
       return;
    }
 
-   const result = await register_email(email.value, password.value, fullname.value);
+   try {
+      const result = await register_email(
+         email.value,
+         password.value,
+         fullname.value
+      );
 
-   if (!result.success) {
-      const status = document.getElementById("status");
-      status.textContent = result.error;
+      if (!result.success) {
+         status.textContent = result.error;
+         return;
+      }
+
+   } catch (error) {
+      status.textContent = error.message || String(error);
    }
 });
+
 
 function togglePassword() {
    const input = document.getElementById("password");

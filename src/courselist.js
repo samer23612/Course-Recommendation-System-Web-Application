@@ -1,88 +1,100 @@
+/* 
+    courselsit.js
+    2-4-26
 
-import { get_course_json } from "./courseloaded/courseloader";
+    Java Script file for handling for handeling course list on the dashboard!
+    Isaac C.
+*/
+
+
+import { get_all_courses, get_subjects } from "./firebase/firebase_store";
+
+let all_courses = [];
+let filters = null;
 
 function showcourse_popup(course) {
-  const popup = document.getElementById("popup");
-  const popup_couse_name = document.getElementById("popup-course-name");
-  const popup_course_desc = document.getElementById("popup-course-desc");
-  const popup_course_subject = document.getElementById("popup-course-subject");
-  const popup_course_hours = document.getElementById("popup-course-hours");
+   const popup = document.getElementById("popup");
+   const popup_couse_name = document.getElementById("popup-course-name");
+   const popup_course_desc = document.getElementById("popup-course-desc");
+   const popup_course_subject = document.getElementById("popup-course-subject");
+   const popup_course_hours = document.getElementById("popup-course-hours");
 
-  popup_couse_name.textContent = `${course.course_title}`;
-  popup_course_desc.textContent = `${course.description}`
-  popup_course_subject.innerHTML = `<i class="fa-solid fa-book-open"></i> ${course.subject} ${course.course_number}`
-  popup_course_hours.innerHTML = `<i class="fa-solid fa-clock"></i> ${course.credits} Credit Hours`
-  popup.classList.add("active")
+   popup_couse_name.textContent = `${course.course_title}`;
+   popup_course_desc.textContent = `${course.description}`
+   popup_course_subject.innerHTML = `<i class="fa-solid fa-book-open"></i> ${course.subject} ${course.course_number}`
+   popup_course_hours.innerHTML = `<i class="fa-solid fa-clock"></i> ${course.credits} Credit Hours`
+   popup.classList.add("active")
 }
 
 
-export function initialize_catalog() {
-  const search_course = document.getElementById("search-box-course");
-  const subject_filter = document.getElementById("subject-filter");
-  const credithour_filter = document.getElementById("credithour-filter");
-  const level_filter = document.getElementById("level-filter");
-  const back_course = document.getElementById("back-course");
+export async function initialize_catalog() {
+   const search_course = document.getElementById("search-box-course");
+   const subject_filter = document.getElementById("subject-filter");
+   const credithour_filter = document.getElementById("credithour-filter");
+   const level_filter = document.getElementById("level-filter");
+   const back_course = document.getElementById("back-course");
 
-  const applyfilter_btn = document.getElementById("apply-filter");
+   const applyfilter_btn = document.getElementById("apply-filter");
 
-  back_course.addEventListener("click", (e) => {
-    e.preventDefault();
+   all_courses = await get_all_courses();
 
-    const popup = document.getElementById("popup");
-    popup.classList.remove("active");
-  });
+   back_course.addEventListener("click", (e) => {
+      e.preventDefault();
+      const popup = document.getElementById("popup");
+      popup.classList.remove("active");
+   });
 
-  search_course.addEventListener("input", (e) => {
-    const filters = {
-      subject: subject_filter.value,
-      credits: credithour_filter.value,
-      level: level_filter.value,
-      query: e.target.value.toLowerCase()
-    };
-
-    render_courses(filter_courses(filters));
-  });
+   const subjects = await get_subjects();
 
 
-  get_course_json().subjects.forEach(subject => {
-    const option = document.createElement("option");
-    option.value = subject;
-    option.textContent = subject;
-    subject_filter.appendChild(option);
-  });
+   subjects.forEach(subject => {
+      const option = document.createElement("option");
+      option.value = subject;
+      option.textContent = subject;
+      subject_filter.appendChild(option);
+   });
 
-  applyfilter_btn.addEventListener("click", () => {
 
-    const filters = {
-      subject: subject_filter.value,
-      credits: credithour_filter.value,
-      level: level_filter.value,
-      query: search_course.value
-    };
+   applyfilter_btn.addEventListener("click", () => {
 
-    render_courses(filter_courses(filters));
-  });
+      filters = {
+         subject: subject_filter.value,
+         credits: credithour_filter.value,
+         level: level_filter.value,
+         query: search_course.value
+      };
 
-  render_courses(filter_courses({
-    subject: subject_filter.value,
-    credits: credithour_filter.value,
-    level: level_filter.value,
-    query: search_course.value
-  }));
+      render_courses(filter_courses(all_courses, filters));
+   });
+
+   render_courses(all_courses);
 }
-
 
 
 export function render_courses(courses) {
-  const container = document.getElementById("course-catalog");
+   const container = document.getElementById("course-catalog");
 
-  container.innerHTML = ""; // clear existing cards
+   // Clear existing content
+   container.innerHTML = "";
 
-  courses.forEach(course => {
-    const card = document.createElement("div");
-    card.classList.add("card");
-    card.innerHTML = `
-      <img src="/src/assets/images/campuslife.jpg" alt="${course.course_title}" />
+   if (!courses || courses.length === 0) {
+      container.innerHTML = "<p class='empty'>No courses found.</p>";
+      return;
+   }
+
+   const fragment = document.createDocumentFragment();
+
+   courses.forEach(course => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = course.course_title || "Untitled Course";
+      const subject = course.subject || "";
+      const number = course.course_number || "";
+      const credits = course.credits ?? "N/A";
+
+      card.innerHTML = `
+         <img src="/src/assets/images/campuslife.jpg" alt="${course.course_title}" />
       <h2>${course.course_title}</h2>
       <ul class="course-stats">
                   <li><i class="fa-solid fa-book-open"></i> ${course.subject} ${course.course_number}</li>
@@ -90,40 +102,46 @@ export function render_courses(courses) {
       </ul>
       <a class="view-course-btn">View Course <i class="fa-solid fa-angle-right"></i></a>`;
 
-    card.addEventListener("click", () => {
-      showcourse_popup(course);
-    })
 
-    container.appendChild(card);
-  });
+      card.addEventListener("click", () => {
+         showcourse_popup(course);
+      });
+
+      fragment.appendChild(card);
+   });
+
+   container.appendChild(fragment);
 }
 
 
-export function filter_courses(filters) {
 
-  let filtered = get_course_json().all_courses;
+function filter_courses(courses, filters) {
+   let filtered = courses;
 
-  if (filters.subject && filters.subject !== "all") {
-    filtered = filtered.filter(c => c.subject === filters.subject);
-  }
+   if (filters.subject && filters.subject !== "all") {
+      filtered = filtered.filter(c => c.subject === filters.subject);
+   }
 
-  if (filters.credits && filters.credits !== "all") {
-    filtered = filtered.filter(c => c.credits === filters.credits);
-  }
+   if (filters.credits && filters.credits !== "all") {
+      filtered = filtered.filter(c => String(c.credits) === String(filters.credits));
+   }
 
-  if (filters.level && filters.level !== "all") {
-    filtered = filtered.filter(c => c.level === filters.level);
-  }
+   if (filters.level && filters.level !== "all") {
+      filtered = filtered.filter(c => String(c.level) === String(filters.level));
+   }
 
-  if (filters.query && filters.query.trim() !== "") {
-    const q = filters.query.toLowerCase();
-    filtered = filtered.filter(c =>
-      c.course_title.toLowerCase().includes(q) ||
-      c.description.toLowerCase().includes(q)
-    );
-  }
+   if (filters.query && filters.query.trim() !== "") {
+      const q = filters.query.toLowerCase();
 
-  return filtered;
+      filtered = filtered.filter(c =>
+         c.course_title.toLowerCase().includes(q) ||
+         c.description.toLowerCase().includes(q) ||
+         c.subject.toLowerCase().includes(q) ||
+         String(c.course_number).includes(q)
+      );
+   }
+
+   return filtered;
 }
 
 
