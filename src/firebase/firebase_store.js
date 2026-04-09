@@ -8,7 +8,7 @@
 */
 
 import { doc, setDoc, updateDoc, getDocs, collection } from "firebase/firestore";
-import { fb_firestore } from "./firebase_init";
+import { FB_FIRESTORE } from "./firebase_init";
 
 export const ADD_ACTION = {
    TODO: "TODO",
@@ -24,7 +24,7 @@ export const USER_ROLE = {
 export async function create_user_entry(user_credentials) {
    const user = user_credentials.user;
 
-   await setDoc(doc(fb_firestore, "users", user.uid), {
+   await setDoc(doc(FB_FIRESTORE, "users", user.uid), {
       role: USER_ROLE.USER,
       name: user.displayName,
       email: user.email,
@@ -62,16 +62,16 @@ export async function add_user_course_entry(user_uid, course_ref, add_action) {
          throw new Error("Invalid option.");
    }
 
-   await updateDoc(doc(fb_firestore, "users", user_uid), {
+   await updateDoc(doc(FB_FIRESTORE, "users", user_uid), {
       [field]: arrayUnion(course_ref)
    });
 }
 
 
 
-export async function get_subjects() {
+export async function FS_get_subjects() {
    try {
-      const snap = await getDocs(collection(fb_firestore, "courses"));
+      const snap = await getDocs(collection(FB_FIRESTORE, "courses"));
 
       const subjects = [
          ...new Set(
@@ -86,9 +86,9 @@ export async function get_subjects() {
    }
 }
 
-export async function get_all_courses() {
+export async function FS_get_all_courses() {
    try {
-      const snap = await getDocs(collection(fb_firestore, "courses"));
+      const snap = await getDocs(collection(FB_FIRESTORE, "courses"));
 
       const courses = snap.docs.map(doc => ({
          id: doc.id,        // e.g. "CS-1300"

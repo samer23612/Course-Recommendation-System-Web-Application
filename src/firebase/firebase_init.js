@@ -25,14 +25,12 @@ const fb_config = {
 
 
 /* Initialize application and link to Firebase Console */
-const fb_app = initializeApp(fb_config);
-export const fb_auth = getAuth(fb_app);
-export const fb_firestore = getFirestore(fb_app);
+const FB_APP = initializeApp(fb_config);
+export const FB_AUTH = getAuth(FB_APP);
+export const FB_FIRESTORE = getFirestore(FB_APP);
 
 /* Used for testing remove for proudction */
-connectAuthEmulator(fb_auth, "http://localhost:9099");
-connectFirestoreEmulator(fb_firestore, "localhost", 8080);
+connectAuthEmulator(FB_AUTH, "http://localhost:9099");
+connectFirestoreEmulator(FB_FIRESTORE, "localhost", 8080);
 
-console.log("Initialized Firebase!");
-console.log(fb_firestore._settings.host);
 

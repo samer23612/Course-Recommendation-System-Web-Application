@@ -1,35 +1,35 @@
+/* 
+    firebase_auth.js
+    4-9-26
+
+    Java Script file for handling dashboard page. Sets up tabs and adds logic to dark and light theme.
+    Isaac C.
+*/
+
 import { require_login, auth_logout } from "./firebase/firebase_auth";
 import { initialize_catalog } from "./courselist";
+import { FB_AUTH } from "./firebase/firebase_init";
 
-document.body.classList.add("dark");
+// document.body.classList.add("dark");
 
 require_login((user) => {
-   initialize_page(user);
+   initialize_page();
 });
 
 
-
-let authed_user = null;
-
-const tabs = document.querySelectorAll(".nav-tab");
-
-function initialize_page(user) {
-   initialize_dashboard(user);
+function initialize_page() {
+   initialize_dashboard();
    initialize_catalog();
-
-   // Makes tabs changeable
    setup_tabs();
 };
 
 
-function initialize_dashboard(user) {
+function initialize_dashboard() {
    const user_welcome_header = document.getElementById("username");
    const logout_btn = document.getElementById("logout-btn");
    const theme_toggle = document.getElementById("theme-toggle");
-   const active_course = document.getElementById("active-course");
 
-   authed_user = user;
-   user_welcome_header.textContent = authed_user.displayName;
+   user_welcome_header.textContent = FB_AUTH.currentUser.displayName;
 
    // Logout button 
    logout_btn.addEventListener("click", (e) => {
@@ -41,19 +41,21 @@ function initialize_dashboard(user) {
       document.body.classList.toggle("dark");
       theme_toggle.innerHTML = document.body.classList.contains("dark") ? "☀️" : "🌙";
    });
+}
 
 
-   function setup_tabs() {
-      tabs.forEach(tab => {
-         tab.addEventListener("click", () => {
-            // switch active tab
-            tabs.forEach(t => t.classList.remove("active"));
-            tab.classList.add("active");
+function setup_tabs() {
+   const tabs = document.querySelectorAll(".nav-tab");
 
-            // switch content
-            document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
-            document.querySelector(`#${tab.dataset.tab}`).classList.add("active");
-         });
+   tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+         // switch active tab
+         tabs.forEach(t => t.classList.remove("active"));
+         tab.classList.add("active");
+
+         // switch content
+         document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+         document.querySelector(`#${tab.dataset.tab}`).classList.add("active");
       });
-   }
+   });
 }

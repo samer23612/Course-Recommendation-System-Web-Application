@@ -1,4 +1,5 @@
 import { redirect_if_loggedin, register_email } from "./firebase/firebase_auth";
+import { FB_AUTH } from "./firebase/firebase_init";
 
 /* User already loggedin? redirect to dashboard!! */
 // redirect_if_loggedin("/pages/dashboard.html");
@@ -30,21 +31,22 @@ form.addEventListener("submit", async (e) => {
       return;
    }
 
+   let result;
+
    try {
-      const result = await register_email(
+      result = await register_email(
          email.value,
          password.value,
          fullname.value
       );
 
-      if (!result.success) {
-         status.textContent = result.error;
-         return;
-      }
-
    } catch (error) {
       status.textContent = error.message || String(error);
+      return;
    }
+
+   alert(`Logged in as: ${FB_AUTH.currentUser.uid}`);
+
 });
 
 

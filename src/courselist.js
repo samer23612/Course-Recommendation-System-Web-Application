@@ -2,12 +2,11 @@
     courselsit.js
     2-4-26
 
-    Java Script file for handling for handeling course list on the dashboard!
+    Java Script file handeling course list tab on the dashboard!
     Isaac C.
 */
 
-
-import { get_all_courses, get_subjects } from "./firebase/firebase_store";
+import { FS_get_all_courses, FS_get_subjects } from "./firebase/firebase_store";
 
 let all_courses = [];
 let filters = null;
@@ -36,7 +35,7 @@ export async function initialize_catalog() {
 
    const applyfilter_btn = document.getElementById("apply-filter");
 
-   all_courses = await get_all_courses();
+   all_courses = await FS_get_all_courses();
 
    back_course.addEventListener("click", (e) => {
       e.preventDefault();
@@ -44,8 +43,7 @@ export async function initialize_catalog() {
       popup.classList.remove("active");
    });
 
-   const subjects = await get_subjects();
-
+   const subjects = await FS_get_subjects();
 
    subjects.forEach(subject => {
       const option = document.createElement("option");

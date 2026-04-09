@@ -8,9 +8,8 @@
 */
 
 import { signInWithEmailAndPassword, onAuthStateChanged, signOut, createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
-import { fb_auth } from "../firebase/firebase_init";
+import { FB_AUTH } from "../firebase/firebase_init";
 import { create_user_entry } from "./firebase_store";
-
 
 /* Register a user with a give email and password */
 export async function register_email(email, password, display_name) {
@@ -19,7 +18,7 @@ export async function register_email(email, password, display_name) {
    /* Create account */
    try {
       user_credentials = await createUserWithEmailAndPassword(
-         fb_auth,
+         FB_AUTH,
          email,
          password
       );
@@ -29,11 +28,7 @@ export async function register_email(email, password, display_name) {
       });
 
    } catch (error) {
-      return {
-         success: false,
-         error: error,
-         userCreds: null
-      };
+      throw error;
    }
 
    /* Add user to Database */
@@ -42,12 +37,7 @@ export async function register_email(email, password, display_name) {
 
    } catch (error) {
       await user_credentials.user.delete(); /* Rollback */
-
-      return {
-         success: false,
-         error: error,
-         userCreds: null
-      };
+      throw error;
    }
 
    return {
@@ -61,22 +51,24 @@ export async function register_email(email, password, display_name) {
 /* Used for signing in with email and password */
 export async function login_email(email, password) {
    try {
-      const user_credentials = await signInWithEmailAndPassword(fb_auth, email, password);
+      const user_credentials = await signInWithEmailAndPassword(FB_AUTH, email, password);
       userloggedin = user_credentials;
       return { success: true };
    } catch (error) { return { success: false, error: error }; }
 }
 
+
 export async function auth_logout() {
    try {
-      await signOut(fb_auth);
+      await signOut(FB_AUTH);
       return { success: true };
    } catch (error) { return { success: false, error: error }; }
 }
 
+
 /* Redirect user to a page if they're already logged in */
 export function redirect_if_loggedin(location) {
-   onAuthStateChanged(fb_auth, (user) => {
+   onAuthStateChanged(FB_AUTH, (user) => {
       /* If user is logged in, send to given page */
       if (user) {
          window.location.href = location;
@@ -84,13 +76,14 @@ export function redirect_if_loggedin(location) {
    });
 }
 
+
 /* Redirects a user to the login page if user is not logged in */
 export function require_login(page_logic) {
-   onAuthStateChanged(fb_auth, (user) => {
+   onAuthStateChanged(FB_AUTH, (user) => {
       if (!user) {
          window.location.href = '/pages/login.html';
       } else { /* Run spacified page login */
-         page_logic(user);
+         page_logic();
       }
    });
 }
