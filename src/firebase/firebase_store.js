@@ -7,8 +7,9 @@
     Isaac C.
 */
 
-import { doc, setDoc, updateDoc, getDocs, collection } from "firebase/firestore";
+import { doc, setDoc, updateDoc, getDocs, collection, getDoc, arrayUnion } from "firebase/firestore";
 import { FB_FIRESTORE } from "./firebase_init";
+
 
 export const ADD_ACTION = {
    TODO: "TODO",
@@ -16,10 +17,12 @@ export const ADD_ACTION = {
    COMPLETED: "COMPLETED"
 }
 
+
 export const USER_ROLE = {
    USER: "USER",
    ADMIN: "ADMIN"
 }
+
 
 export async function create_user_entry(user_credentials) {
    const user = user_credentials.user;
@@ -42,31 +45,82 @@ export async function create_user_entry(user_credentials) {
 }
 
 
-export async function add_user_course_entry(user_uid, course_ref, add_action) {
+export async function FS_get_users_courses(user_uid) {
+   try {
+      const user_ref = doc(FB_FIRESTORE, "users", user_uid);
+      const user_snap = await getDoc(user_ref);
+
+      if (!user_snap.exists()) {
+         return resolve({
+            completed: [],
+            enrolled: [],
+            todo: []
+         });
+      }
+
+      if (user_snap.exists()) {
+         const user_data = user_snap.data();
+         const completed = user_data.courses?.completed || [];
+         const enrolled = user_data.courses?.enrolled || [];
+         const todo = user_data.courses?.todo || [];
+
+         return {
+            completed,
+            enrolled,
+            todo
+         }
+      }
+   } catch (error) {
+      console.error(error);
+   }
+}
+
+
+export async function FS_add_user_course_entry(user_uid, course_ref, add_action) {
    let field;
+   const courseSnap = await getDoc(doc(FB_FIRESTORE, "courses", course_ref));
+
+   if (!courseSnap.exists()) {
+      throw new Error("Course does not exist.");
+   }
 
    switch (add_action) {
       case ADD_ACTION.TODO:
          field = "courses.todo";
          break;
-
       case ADD_ACTION.ENROLL:
          field = "courses.enrolled";
          break;
-
       case ADD_ACTION.COMPLETED:
          field = "courses.completed";
          break;
-
       default:
          throw new Error("Invalid option.");
    }
 
-   await updateDoc(doc(FB_FIRESTORE, "users", user_uid), {
-      [field]: arrayUnion(course_ref)
-   });
+   try {
+      await updateDoc(doc(FB_FIRESTORE, "users", user_uid), {
+         [field]: arrayUnion(course_ref)
+      });
+   } catch (error) {
+      console.error(error);
+   }
 }
 
+
+export async function FS_get_course_byId(course_id) {
+   try {
+      const course_ref = doc(FB_FIRESTORE, "courses", course_id);
+      const snap = await getDoc(course_ref);
+      const course_data = snap.data();
+
+      return course_data;
+
+   } catch (error) {
+      console.error(error);
+      return null;
+   }
+}
 
 
 export async function FS_get_subjects() {
@@ -81,17 +135,18 @@ export async function FS_get_subjects() {
 
       return subjects.sort();
    } catch (error) {
-      console.log(error);
+      console.error(error);
       return [];
    }
 }
+
 
 export async function FS_get_all_courses() {
    try {
       const snap = await getDocs(collection(FB_FIRESTORE, "courses"));
 
       const courses = snap.docs.map(doc => ({
-         id: doc.id,        // e.g. "CS-1300"
+         id: doc.id,        // e.g. "CS-1300" 
          ...doc.data()
       }));
 

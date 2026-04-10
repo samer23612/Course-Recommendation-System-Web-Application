@@ -6,7 +6,9 @@
     Isaac C.
 */
 
-import { FS_get_all_courses, FS_get_subjects } from "./firebase/firebase_store";
+import { update_dashboard } from "./dashboard";
+import { FB_AUTH } from "./firebase/firebase_init";
+import { ADD_ACTION, FS_add_user_course_entry, FS_get_all_courses, FS_get_subjects } from "./firebase/firebase_store";
 
 let all_courses = [];
 let filters = null;
@@ -19,10 +21,29 @@ function showcourse_popup(course) {
    const popup_course_hours = document.getElementById("popup-course-hours");
 
    popup_couse_name.textContent = `${course.course_title}`;
-   popup_course_desc.textContent = `${course.description}`
-   popup_course_subject.innerHTML = `<i class="fa-solid fa-book-open"></i> ${course.subject} ${course.course_number}`
-   popup_course_hours.innerHTML = `<i class="fa-solid fa-clock"></i> ${course.credits} Credit Hours`
-   popup.classList.add("active")
+   popup_course_desc.textContent = `${course.description}`;
+   popup_course_subject.innerHTML = `<i class="fa-solid fa-book-open"></i> ${course.subject} ${course.course_number}`;
+   popup_course_hours.innerHTML = `<i class="fa-solid fa-clock"></i> ${course.credits} Credit Hours`;
+   popup.classList.add("active");
+
+   const popup_course_enroll = document.getElementById("popup-course-enroll");
+   const popup_course_todoadd = document.getElementById("popup-course-todoadd");
+
+   const course_ref = `${course.subject}-${course.course_number}`;
+
+   popup_course_enroll.addEventListener("click", () => {
+      try { FS_add_user_course_entry(FB_AUTH.currentUser.uid, course_ref, ADD_ACTION.ENROLL); }
+      catch (error) { console.error(error); return; }
+
+      update_dashboard();
+   });
+
+   popup_course_todoadd.addEventListener("click", () => {
+      try { FS_add_user_course_entry(FB_AUTH.currentUser.uid, course_ref, ADD_ACTION.TODO); }
+      catch (error) { console.error(error); return; }
+
+      update_dashboard();
+   });
 }
 
 
@@ -52,7 +73,6 @@ export async function initialize_catalog() {
       subject_filter.appendChild(option);
    });
 
-
    applyfilter_btn.addEventListener("click", () => {
 
       filters = {
@@ -62,7 +82,8 @@ export async function initialize_catalog() {
          query: search_course.value
       };
 
-      render_courses(filter_courses(all_courses, filters));
+      const filtered_courses = filter_courses(all_courses, filters);
+      render_courses(filter_courses);
    });
 
    render_courses(all_courses);

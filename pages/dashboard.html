@@ -58,12 +58,13 @@
          <div class="preview-information card">
             <img src="/src/assets/images/campuslife.jpg" alt="">
             <h1 id="popup-course-name"></h1>
-            <button class="view-course-btn">Enroll <i class="fa-solid fa-angle-right"></i></button>
+            <button class="view-course-btn" id="popup-course-enroll">Enroll <i
+                  class="fa-solid fa-angle-right"></i></button>
+            <button class="view-course-btn" id="popup-course-todoadd">Add To List <i
+                  class="fa-solid fa-angle-right"></i></button>
             <p>Click add to list to track this course.</p>
          </div>
-
       </div>
-
    </div>
 
    <div class="application">
@@ -74,22 +75,28 @@
          <p>Continue your learning journey today.</p>
 
          <div class="user-status">
+            <div class="card">
+               <i class="fa-solid fa-check"></i>
+               <h3 class="num-status-card" id="course-completed-num">0</h3>
+               <p>Completed</p>
+            </div>
 
             <div class="card">
                <i class="fa-solid fa-book-open"></i>
-               <h3 class="num-status">0</h3>
+               <h3 class="num-status-card" id="course-enrolled-num">0</h3>
                <p>Enrolled</p>
             </div>
 
             <div class="card">
-               <i class="fa-solid fa-check"></i>
-               <h3 class="num-status-card">0</h3>
-               <p>Completed</p>
+               <i class="fa-solid fa-clock"></i>
+               <h3 class="num-status-card" id="hours-earned-num">0</h3>
+               <p>Credit Hours Earned</p>
             </div>
+
             <div class="card">
                <i class="fa-solid fa-clock"></i>
-               <h3 class="num-status-card">0</h3>
-               <p>Credit Hours Earned</p>
+               <h3 class="num-status-card" id="courses-inlist">0</h3>
+               <p>Courses In List</p>
             </div>
          </div>
 
