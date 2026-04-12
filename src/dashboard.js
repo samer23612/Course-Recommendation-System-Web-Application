@@ -7,9 +7,12 @@
 */
 
 import { require_login, auth_logout } from "./firebase/firebase_auth";
-import { initialize_catalog } from "./courselist";
+import { initialize_catalog, render_courses } from "./courselist";
 import { FB_AUTH } from "./firebase/firebase_init";
-import { FS_get_users_courses } from "./firebase/firebase_store";
+import { FS_get_subjects, FS_get_user } from "./firebase/firebase_store";
+
+export let DASH_USER_DATA;
+
 
 document.body.classList.add("dark");
 
@@ -31,20 +34,45 @@ export async function update_dashboard() {
    const credithours_stat = document.getElementById("hours-earned-num");
    const courses_inlist = document.getElementById("courses-inlist");
 
-   const user_course_data = await FS_get_users_courses(FB_AUTH.currentUser.uid);
+   /* Set user cards */
+   completed_courses_stat.textContent = DASH_USER_DATA.courses.completed.length;
+   enrolled_courses_stat.textContent = DASH_USER_DATA.courses.enrolled.length;
+   credithours_stat.textContent = DASH_USER_DATA.courses.enrolled.length * 2;
+   courses_inlist.textContent = DASH_USER_DATA.courses.todo.length;
 
-   completed_courses_stat.textContent = user_course_data.completed.length;
-   enrolled_courses_stat.textContent = user_course_data.enrolled.length;
-   credithours_stat.textContent = user_course_data.enrolled.length * 2;
-   courses_inlist.textContent = user_course_data.todo.length;
+   /* Enrolled course list */
+   if (DASH_USER_DATA.courses.enrolled.length > 0) {
+      const enrolled_section = document.getElementById("enrolled-section");
+      const enrolled_text_div = document.getElementById("enrolled-text");
+      const course_list_html = document.createElement('div');
+      course_list_html.innerHTML = `<div class="courses" id="enrolled-courses"> </div>`
+
+      enrolled_text_div.classList.add("hidden");
+      enrolled_section.appendChild(course_list_html);
+
+      render_courses(DASH_USER_DATA.courses.enrolled, "enrolled-courses");
+   }
+
+   if (DASH_USER_DATA.courses.todo.length > 0) {
+      const todo_section = document.getElementById("todo-section");
+      const todo_text_div = document.getElementById("todo-text");
+      const course_list_html = document.createElement('div');
+      course_list_html.innerHTML = `<div class="courses" id="todo-courses"> </div>`
+
+      todo_text_div.classList.add("hidden");
+      todo_section.appendChild(course_list_html);
+
+      render_courses(DASH_USER_DATA.courses.todo, "todo-courses");
+   }
 }
 
-
+/* Initializes buttons and header */
 async function initialize_dashboard() {
    const user_welcome_header = document.getElementById("username");
    const logout_btn = document.getElementById("logout-btn");
    const theme_toggle = document.getElementById("theme-toggle");
 
+   DASH_USER_DATA = await FS_get_user(FB_AUTH.currentUser.uid); /* Global authed-user data */
    user_welcome_header.textContent = FB_AUTH.currentUser.displayName;
 
    // Logout button 
@@ -60,6 +88,8 @@ async function initialize_dashboard() {
 
    /* Sets the data to the cards */
    update_dashboard();
+
+   console.log(`Subjects ${(await FS_get_subjects()).length}`);
 }
 
 

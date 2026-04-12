@@ -11,7 +11,7 @@ import { FB_AUTH } from "./firebase/firebase_init";
 import { ADD_ACTION, FS_add_user_course_entry, FS_get_all_courses, FS_get_subjects } from "./firebase/firebase_store";
 
 let all_courses = [];
-let filters = null;
+let filters;
 
 function showcourse_popup(course) {
    const popup = document.getElementById("popup");
@@ -26,6 +26,8 @@ function showcourse_popup(course) {
    popup_course_hours.innerHTML = `<i class="fa-solid fa-clock"></i> ${course.credits} Credit Hours`;
    popup.classList.add("active");
 
+
+   /* Enroll course and Add to list */
    const popup_course_enroll = document.getElementById("popup-course-enroll");
    const popup_course_todoadd = document.getElementById("popup-course-todoadd");
 
@@ -34,14 +36,14 @@ function showcourse_popup(course) {
    popup_course_enroll.addEventListener("click", () => {
       try { FS_add_user_course_entry(FB_AUTH.currentUser.uid, course_ref, ADD_ACTION.ENROLL); }
       catch (error) { console.error(error); return; }
-
+      console.log("Updating dashboard...");
       update_dashboard();
    });
 
    popup_course_todoadd.addEventListener("click", () => {
       try { FS_add_user_course_entry(FB_AUTH.currentUser.uid, course_ref, ADD_ACTION.TODO); }
       catch (error) { console.error(error); return; }
-
+      console.log("Updating dashboard...");
       update_dashboard();
    });
 }
@@ -83,15 +85,15 @@ export async function initialize_catalog() {
       };
 
       const filtered_courses = filter_courses(all_courses, filters);
-      render_courses(filter_courses);
+      render_courses(filtered_courses, "course-catalog");
    });
 
-   render_courses(all_courses);
+   render_courses(all_courses, "course-catalog");
 }
 
 
-export function render_courses(courses) {
-   const container = document.getElementById("course-catalog");
+export function render_courses(courses, container_id) {
+   const container = document.getElementById(container_id);
 
    // Clear existing content
    container.innerHTML = "";

@@ -23,7 +23,8 @@ export const USER_ROLE = {
    ADMIN: "ADMIN"
 }
 
-
+/* Creates a new user in the database */
+/* TODO: Improove security to where un-authed users cannot call function */
 export async function create_user_entry(user_credentials) {
    const user = user_credentials.user;
 
@@ -44,70 +45,52 @@ export async function create_user_entry(user_credentials) {
    });
 }
 
-
-export async function FS_get_users_courses(user_uid) {
+/* Gets the user data for use */
+export async function FS_get_user(user_uid) {
    try {
       const user_ref = doc(FB_FIRESTORE, "users", user_uid);
       const user_snap = await getDoc(user_ref);
 
       if (!user_snap.exists()) {
-         return resolve({
-            completed: [],
-            enrolled: [],
-            todo: []
-         });
+         throw new Error("User does not exist!");
       }
 
-      if (user_snap.exists()) {
-         const user_data = user_snap.data();
-         const completed = user_data.courses?.completed || [];
-         const enrolled = user_data.courses?.enrolled || [];
-         const todo = user_data.courses?.todo || [];
-
-         return {
-            completed,
-            enrolled,
-            todo
-         }
-      }
-   } catch (error) {
-      console.error(error);
-   }
+      const user_data = user_snap.data();
+      return user_data;
+   } catch (error) { console.error(error); }
 }
 
-
+/* Adds a course to TODO, ENROLL, or COMPLETED field in database depending on add_action */
 export async function FS_add_user_course_entry(user_uid, course_ref, add_action) {
-   let field;
-   const courseSnap = await getDoc(doc(FB_FIRESTORE, "courses", course_ref));
-
-   if (!courseSnap.exists()) {
-      throw new Error("Course does not exist.");
-   }
-
-   switch (add_action) {
-      case ADD_ACTION.TODO:
-         field = "courses.todo";
-         break;
-      case ADD_ACTION.ENROLL:
-         field = "courses.enrolled";
-         break;
-      case ADD_ACTION.COMPLETED:
-         field = "courses.completed";
-         break;
-      default:
-         throw new Error("Invalid option.");
-   }
-
    try {
+      let field;
+      const courseSnap = await getDoc(doc(FB_FIRESTORE, "courses", course_ref));
+
+      if (!courseSnap.exists()) {
+         throw new Error("Course does not exist.");
+      }
+
+      switch (add_action) {
+         case ADD_ACTION.TODO:
+            field = "courses.todo";
+            break;
+         case ADD_ACTION.ENROLL:
+            field = "courses.enrolled";
+            break;
+         case ADD_ACTION.COMPLETED:
+            field = "courses.completed";
+            break;
+         default:
+            throw new Error("Invalid option.");
+      }
+
       await updateDoc(doc(FB_FIRESTORE, "users", user_uid), {
          [field]: arrayUnion(course_ref)
       });
-   } catch (error) {
-      console.error(error);
-   }
+   } catch (error) { console.error(error); }
 }
 
-
+/* Returns the data of the course takes in course ID which looks like CS-2310 */
 export async function FS_get_course_byId(course_id) {
    try {
       const course_ref = doc(FB_FIRESTORE, "courses", course_id);
@@ -116,13 +99,10 @@ export async function FS_get_course_byId(course_id) {
 
       return course_data;
 
-   } catch (error) {
-      console.error(error);
-      return null;
-   }
+   } catch (error) { console.error(error); }
 }
 
-
+/* Gets all subjects in the database this is for initializing filters */
 export async function FS_get_subjects() {
    try {
       const snap = await getDocs(collection(FB_FIRESTORE, "courses"));
@@ -140,7 +120,7 @@ export async function FS_get_subjects() {
    }
 }
 
-
+/* Gets all the courses in the database, this is used for sotring them locally */
 export async function FS_get_all_courses() {
    try {
       const snap = await getDocs(collection(FB_FIRESTORE, "courses"));

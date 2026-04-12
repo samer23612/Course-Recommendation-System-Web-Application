@@ -12,8 +12,8 @@
    /* --card-bg: #f5f2f2; */
    --card-bg: #f9f9f9;
    --card-shadow: rgba(0, 0, 0, 0.541);
-   --nav-bg: rgba(255, 255, 255, 0.663);
-   --nav-secondary: rgba(53, 52, 52, 0.978);
+   --nav-bg: rgba(232, 226, 237, 0.179);
+   --nav-secondary: #50508f52;
    --border: #898585f8;
    --border-hover: #a32cf8;
    --tab-active: #50508f52;
@@ -34,13 +34,17 @@
    --card-bg: #161619;
    --card-shadow: rgba(0, 0, 0, 0.4);
    --nav-bg: rgba(46, 46, 60, 0.19);
-   --nav-secondary: rgba(77, 77, 77, 0.438);
+   --nav-secondary: #3535427b;
    --border: #8f899453;
    --border-hover: #66a4c4ae;
    --tab-active: #3535427b;
    --overlay-background: rgba(0, 0, 0, .4);
 }
 
+
+.hidden {
+   display: none !important;
+}
 
 
 
