@@ -9,10 +9,9 @@
 import { require_login, auth_logout } from "./firebase/firebase_auth";
 import { initialize_catalog, render_courses } from "./courselist";
 import { FB_AUTH } from "./firebase/firebase_init";
-import { FS_get_subjects, FS_get_user } from "./firebase/firebase_store";
+import { FS_get_user } from "./firebase/firebase_store";
 
 export let DASH_USER_DATA;
-
 
 document.body.classList.add("dark");
 
@@ -20,19 +19,19 @@ require_login((user) => {
    initialize_page();
 });
 
-
 function initialize_page() {
    initialize_dashboard();
    initialize_catalog();
    setup_tabs();
 };
 
-
 export async function update_dashboard() {
    const completed_courses_stat = document.getElementById("course-completed-num");
    const enrolled_courses_stat = document.getElementById("course-enrolled-num");
    const credithours_stat = document.getElementById("hours-earned-num");
    const courses_inlist = document.getElementById("courses-inlist");
+
+   DASH_USER_DATA = await FS_get_user(FB_AUTH.currentUser.uid); /* Global authed-user data */
 
    /* Set user cards */
    completed_courses_stat.textContent = DASH_USER_DATA.courses.completed.length;
@@ -88,8 +87,6 @@ async function initialize_dashboard() {
 
    /* Sets the data to the cards */
    update_dashboard();
-
-   console.log(`Subjects ${(await FS_get_subjects()).length}`);
 }
 
 

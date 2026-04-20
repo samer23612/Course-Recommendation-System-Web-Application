@@ -7,11 +7,11 @@
     Isaac C.
 */
 
-import { doc, setDoc, updateDoc, getDocs, collection, getDoc, arrayUnion } from "firebase/firestore";
+import { doc, setDoc, updateDoc, getDocs, collection, getDoc, arrayUnion, arrayRemove } from "firebase/firestore";
 import { FB_FIRESTORE } from "./firebase_init";
 
 
-export const ADD_ACTION = {
+export const USER_COURSE_FIELD = {
    TODO: "TODO",
    ENROLL: "ENROLL",
    COMPLETED: "COMPLETED"
@@ -60,8 +60,41 @@ export async function FS_get_user(user_uid) {
    } catch (error) { console.error(error); }
 }
 
-/* Adds a course to TODO, ENROLL, or COMPLETED field in database depending on add_action */
-export async function FS_add_user_course_entry(user_uid, course_ref, add_action) {
+export async function FS_remove_user_course_entry(user_uid, course_ref, user_course_field) {
+   try {
+      let field;
+
+      const courseSnap = await getDoc(doc(FB_FIRESTORE, "courses", course_ref));
+
+      if (!courseSnap.exists()) {
+         throw new Error("Course does not exist.");
+      }
+
+      switch (user_course_field) {
+         case USER_COURSE_FIELD.TODO:
+            field = "courses.todo";
+            break;
+         case USER_COURSE_FIELD.ENROLL:
+            field = "courses.enrolled";
+            break;
+         case USER_COURSE_FIELD.COMPLETED:
+            field = "courses.completed";
+            break;
+         default:
+            throw new Error("Invalid option.");
+      }
+
+      await updateDoc(doc(FB_FIRESTORE, "users", user_uid), {
+         [field]: arrayRemove(course_ref)
+      });
+
+   } catch (error) {
+      console.error(error);
+   }
+}
+
+/* Adds a course to TODO, ENROLL, or COMPLETED field in database depending on user_course_field */
+export async function FS_add_user_course_entry(user_uid, course_ref, user_course_field) {
    try {
       let field;
       const courseSnap = await getDoc(doc(FB_FIRESTORE, "courses", course_ref));
@@ -70,14 +103,14 @@ export async function FS_add_user_course_entry(user_uid, course_ref, add_action)
          throw new Error("Course does not exist.");
       }
 
-      switch (add_action) {
-         case ADD_ACTION.TODO:
+      switch (user_course_field) {
+         case USER_COURSE_FIELD.TODO:
             field = "courses.todo";
             break;
-         case ADD_ACTION.ENROLL:
+         case USER_COURSE_FIELD.ENROLL:
             field = "courses.enrolled";
             break;
-         case ADD_ACTION.COMPLETED:
+         case USER_COURSE_FIELD.COMPLETED:
             field = "courses.completed";
             break;
          default:
@@ -121,18 +154,16 @@ export async function FS_get_subjects() {
 }
 
 /* Gets all the courses in the database, this is used for sotring them locally */
-export async function FS_get_all_courses() {
+export async function FS_map_all_courses() {
    try {
       const snap = await getDocs(collection(FB_FIRESTORE, "courses"));
+      const course_map = new Map();
 
-      const courses = snap.docs.map(doc => ({
-         id: doc.id,        // e.g. "CS-1300" 
-         ...doc.data()
-      }));
+      snap.forEach((doc) => {
+         course_map.set(doc.id, doc.data());
+      });
 
-      return courses;
-   } catch (error) {
-      console.error("Error fetching courses:", error);
-      return [];
-   }
+      return course_map;
+   } catch (error) { console.error("Error creating map of courses: ", error); }
 }
+
