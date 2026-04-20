@@ -42,26 +42,33 @@ export async function update_dashboard() {
    /* Enrolled course list */
    if (DASH_USER_DATA.courses.enrolled.length > 0) {
       const enrolled_section = document.getElementById("enrolled-section");
-      const enrolled_text_div = document.getElementById("enrolled-text");
-      const course_list_html = document.createElement('div');
-      course_list_html.innerHTML = `<div class="courses" id="enrolled-courses"> </div>`
-
-      enrolled_text_div.classList.add("hidden");
-      enrolled_section.appendChild(course_list_html);
+      enrolled_section.innerHTML = `<div class="courses" id="enrolled-courses"> </div>`;
 
       render_courses(DASH_USER_DATA.courses.enrolled, "enrolled-courses");
+   } else {
+      const enrolled_section = document.getElementById("enrolled-section");
+
+      enrolled_section.innerHTML = `
+            <div class="start-today" id="enrolled-text">
+               <h2>Start Your Learning Journey</h2>
+               <p>You haven't enrolled in any courses yet. Browse our catalog and find the perfect course for you.</p>
+               <button class="recommend-btn">Find Courses</button>
+            </div>`;
    }
 
    if (DASH_USER_DATA.courses.todo.length > 0) {
       const todo_section = document.getElementById("todo-section");
-      const todo_text_div = document.getElementById("todo-text");
-      const course_list_html = document.createElement('div');
-      course_list_html.innerHTML = `<div class="courses" id="todo-courses"> </div>`
-
-      todo_text_div.classList.add("hidden");
-      todo_section.appendChild(course_list_html);
+      todo_section.innerHTML = `<div class="courses" id="todo-courses"> </div>`;
 
       render_courses(DASH_USER_DATA.courses.todo, "todo-courses");
+   } else {
+      const todo_section = document.getElementById("todo-section");
+
+      todo_section.innerHTML = `
+            <div class="start-today" id="todo-text">
+               <h2>Start Your Learning Journey</h2>
+               <p>You haven't enrolled in any courses yet. Browse our catalog and find the perfect course for you.</p>
+            </div>`;
    }
 }
 

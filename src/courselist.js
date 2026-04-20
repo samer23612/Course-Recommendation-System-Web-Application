@@ -78,7 +78,7 @@ function enroll_click(course_ref, button_ref) {
    try {
       FS_add_user_course_entry(FB_AUTH.currentUser.uid, course_ref, USER_COURSE_FIELD.ENROLL);
 
-      button_ref.innerHTML = `Enrolled <i class="fa-solid fa-check"></i>`;
+      button_ref.innerHTML = `Enrolled! <i class="fa-solid fa-check"></i>`;
       button_ref.onclick = null; /* Prevent spamming */
    }
    catch (error) { console.error(error); return; }
@@ -90,7 +90,8 @@ function enroll_click(course_ref, button_ref) {
 function unenroll_click(course_ref, button_ref) {
    try {
       FS_remove_user_course_entry(FB_AUTH.currentUser.uid, course_ref, USER_COURSE_FIELD.ENROLL);
-      button_ref.innerHTML = `Unenrolled <i class="fa-solid fa-check"></i>`;
+
+      button_ref.innerHTML = `Unenrolled! <i class="fa-solid fa-check"></i>`;
       button_ref.onclick = null; /* Prevent spamming */
 
    } catch (error) { console.error(error); return; }
@@ -103,8 +104,7 @@ function todo_click(course_ref, button_ref) {
    try {
       FS_add_user_course_entry(FB_AUTH.currentUser.uid, course_ref, USER_COURSE_FIELD.TODO);
 
-      button_ref.innerHTML = `Add to list <i class="fa-solid fa-angle-right"></i>`;
-
+      button_ref.innerHTML = `Addded to list! <i class="fa-solid fa-check"></i>`;
       button_ref.onclick = null; /* Prevent spamming */
 
    }
@@ -118,8 +118,7 @@ function todo_click_remove(course_ref, button_ref) {
    try {
       FS_remove_user_course_entry(FB_AUTH.currentUser.uid, course_ref, USER_COURSE_FIELD.TODO);
 
-      button_ref.innerHTML = `Remove from list <i class="fa-solid fa-angle-right"></i>`;
-
+      button_ref.innerHTML = `Removed from list! <i class="fa-solid fa-check"></i>`;
       button_ref.onclick = null; /* Prevent spamming */
 
    } catch (error) { console.error(error); return; }

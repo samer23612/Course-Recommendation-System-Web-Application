@@ -5,7 +5,7 @@
    --bg-primary: linear-gradient(180deg, rgba(255, 255, 255, 1) 50%, rgba(66, 66, 66, 0.17) 100%);
    --bg-secondary: #f9f9f9;
    --text-primary: #1a1a2e;
-   --text-secondary: #424243;
+   --text-secondary: #232323;
    --text-third: #908d8d;
    --accent: #778ee7;
    --accent-hover: #5e6782;
@@ -19,6 +19,7 @@
    --tab-active: #50508f52;
    --overlay-background: rgba(255, 255, 255, 0.6);
    --button-add-action: #69dd58;
+   --button-remove-action: rgb(190, 64, 64);
 }
 
 /* DARK MODE */
@@ -331,10 +332,7 @@ nav .active {
    /* background-image: var(--gradiant); */
 }
 
-.card button:hover {
-   cursor: pointer;
-   /* background: var(--gradiant-hover); */
-}
+
 
 
 
@@ -374,6 +372,10 @@ nav .active {
    width: 100%;
    margin: 60px 00px 60px 00px;
    border: 1px solid var(--border);
+}
+
+.start-today button {
+   border-radius: 10px;
 }
 
 .recommend-btn {
@@ -449,7 +451,7 @@ nav .active {
    border: 1px solid var(--border);
    border: none;
    padding: 10px 20px;
-   border-radius: 15px;
+   border-radius: 10px;
    color: #ffffff;
    cursor: pointer;
    width: 120px;
@@ -459,4 +461,14 @@ nav .active {
 
 .search-course button:hover {
    transform: scale(.96);
+}
+
+button {
+   transition: transform 0.2s ease;
+}
+
+button:hover {
+   cursor: pointer;
+   transform: scale(.96);
+   /* background: var(--gradiant-hover); */
 }
