@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduGenie Onboarding</title>
+  <link rel="stylesheet" href="/src/styles/onboarding.css">
+</head>
+<body>
+  <div class="onboarding-shell">
+    <div class="onboarding-card">
+      <div class="eyebrow">Welcome</div>
+      <h1 class="title">Course Onboarding</h1>
+      <p class="subtitle">
+        Answer a few questions so EduGenie can learn what kinds of courses fit you best.
+      </p>
+
+      <div class="progress-meta">
+        <span id="progressText">Question 1 of 3</span>
+        <span id="progressPercent">33%</span>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="questionView">
+        <div class="question-block">
+          <label class="question-label" id="questionText"></label>
+          <p class="question-note" id="questionNote"></p>
+          <div class="options" id="optionsContainer"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-secondary" id="backBtn">Back</button>
+          <button class="btn btn-primary" id="nextBtn" disabled>Continue</button>
+        </div>
+      </div>
+
+      <div class="summary" id="summaryView">
+        <h2 class="summary-title">You’re all set</h2>
+        <p class="summary-subtitle">
+          Here’s the summary of your preferences.
+        </p>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <div class="summary-row-label">Main Interest</div>
+            <div class="summary-row-value" id="summaryMain"></div>
+          </div>
+
+          <div class="summary-row">
+            <div class="summary-row-label">Sub Interest</div>
+            <div class="summary-row-value" id="summarySub"></div>
+          </div>
+
+          <div class="summary-row">
+            <div class="summary-row-label">Style / Goal</div>
+            <div class="summary-row-value" id="summaryStyle"></div>
+          </div>
+        </div>
+
+        <div class="json-title">JSON payload preview</div>
+        <pre id="summaryJson"></pre>
+
+        <div class="actions">
+          <button class="btn btn-secondary" id="restartBtn">Start Over</button>
+          <button class="btn btn-primary" id="finishBtn">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>  
+  <script type="module" src="/src/onboarding.js"></script>
+</body>
+</html>

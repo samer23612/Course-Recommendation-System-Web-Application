@@ -45,8 +45,8 @@ form.addEventListener("submit", async (e) => {
       return;
    }
 
-   alert(`Logged in as: ${FB_AUTH.currentUser.uid}`);
-
+   alert(`Account Created!`);
+   window.location.href = '/pages/onboarding.html';
 });
 
 
