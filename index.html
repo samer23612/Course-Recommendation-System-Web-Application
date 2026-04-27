@@ -4,198 +4,169 @@
 <head>
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>EduGenie - Course Recommendation System</title>
+   <title>EduGenie</title>
+   <style>
 
-   <link rel="stylesheet" href="./src/styles/style.css" />
-   <link rel="preconnect" href="https://fonts.googleapis.com" />
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+   </style>
+
+   <link rel="stylesheet" href="/src/styles/style.css">
+
+   <script src="https://kit.fontawesome.com/0189f52677.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-   <section class="header">
-      <!-- Background Video -->
-      <video autoplay muted loop playsinline class="bg-video">
-         <source src="./src/assets/images/v1.mp4" type="video/mp4" />
-         Your browser does not support the video tag.
-      </video>
+   <nav class="navbar">
+      <div class="brand">EDU<span class="gradiant">GENIE</span></div>
 
-      <!-- Blue Overlay -->
-      <div class="overlay"></div>
-
-      <nav>
-         <a href="index.html" class="logo-text">
-            <h2>EDU<span class="gradiant">GENIE</span></h2>
-         </a>
-
-         <div class="nav-links" id="navLinks">
-            <i class="fa-solid fa-xmark" onclick="hideMenu()" aria-label="Close menu"></i>
-            <ul>
-               <!-- <li><a href="./pages/.html">ABOUT</a></li> -->
-               <li><a href="./pages/login.html">LOGIN</a></li>
-            </ul>
-         </div>
-
-         <i class="fa-solid fa-bars" onclick="showMenu()" aria-label="Open menu"></i>
-      </nav>
-
-      <div class="text-box">
-         <h1>Welcome to EduGenie</h1>
-         <p>Your personalized course recommendation system.</p>
-         <a href="./pages/signup.html" class="hero-btn">Get Started</a>
+      <div class="nav-links">
+         <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+         <a href="#features"><i class="fa-solid fa-star"></i> Features</a>
+         <a href="#how"><i class="fa-solid fa-circle-question"></i> How It Works</a>
       </div>
-   </section>
 
+      <div class="nav-actions">
+         <button class="btn btn-outline" id="login-btn">Sign In <i
+               class="fa-solid fa-arrow-right-to-bracket"></i></button>
+         <!-- <button class="btn btn-primary">Get Started</button> -->
+      </div>
+   </nav>
 
-   <!------course------>
-   <section class="course">
-      <h1>What EduGenie Does For You</h1>
-      <p>Unlock Your Potential With Intelligent Learning</p>
+   <section class="hero" id="home">
+      <div class="section-inner hero-inner">
+         <div class="eyebrow">Simple course discovery</div>
+         <h1>EDU<span class="gradiant">GENIE</span></h1>
+         <h2>
+            Find courses that actually <span class="gradiant">match your interests</span>.
+         </h2>
+         <p>
+            Explore your catalog, track saved and completed courses, and get recommendations based on what you want to
+            study — all in one place.
+         </p>
 
-      <div class="row">
-         <div class="course-col">
-            <h3>Personalized Learning</h3>
-            <p>Our AI powered system analyzes your goals and recommends courses tailored specifically for you.</p>
+         <div class="hero-actions">
+            <button class="btn btn-primary" id="start-ob-btn">Get Started <i
+                  class="fa-solid fa-arrow-right-to-bracket"></i></button>
+            <!-- <button class="btn btn-outline">Browse Courses</button> -->
          </div>
 
-         <div class="course-col">
-            <h3>Learn at Your Pace</h3>
-            <p>Access courses anytime anywhere. Learn on a schedule that works for you.</p>
-         </div>
-
-         <div class="course-col">
-            <h3>Expert Instructors</h3>
-            <p>Learn from industry professionals with real-world experience.</p>
+         <div class="hero-meta">
+            <span>Track enrolled courses</span>
+            <span>Save to your list</span>
+            <span>Get smarter recommendations</span>
          </div>
       </div>
    </section>
 
-   <!------campus------>
-   <section class="campus">
-      <h1>Courses We Offer</h1>
-      <p>Take the Quiz to Find Which Courses Support Your Learning Goals</p>
+   <section id="features">
+      <div class="section-inner split">
+         <div>
+            <h2 class="section-title">A cleaner way to plan your next semester</h2>
+            <p class="section-text">
+               EduGenie helps students move past random catalog browsing by organizing course discovery around
+               interests, activity, and simple recommendation logic.
+            </p>
 
-      <div class="row">
-         <div class="campus-col cs-img">
-            <img src="./src/assets/images/computerscience.jpg" alt="Computer Science" />
-            <div class="layer">
-               <h3>Computer Science</h3>
+            <div class="subjects">
+               <span>Technology</span>
+               <span>Business</span>
+               <span>Engineering</span>
+               <span>Natural Science</span>
+               <span>Fine Arts</span>
+               <span>Languages</span>
+               <span>Health</span>
+               <span>Humanities</span>
             </div>
          </div>
 
-         <div class="campus-col">
-            <img src="./src/assets/images/spanish.jpg" alt="Spanish" />
-            <div class="layer">
-               <h3>Spanish</h3>
-            </div>
-         </div>
-
-         <div class="campus-col">
-            <img src="./src/assets/images/english.jpg" alt="English" />
-            <div class="layer">
-               <h3>English</h3>
-            </div>
-         </div>
+         <ul class="feature-list">
+            <li>
+               <h3>Explore the catalog</h3>
+               <p>Browse courses by subject, level, and interests without jumping between multiple pages.</p>
+            </li>
+            <li>
+               <h3>Track progress</h3>
+               <p>Keep your enrolled, completed, and saved courses organized in one simple workflow.</p>
+            </li>
+            <li>
+               <h3>Get recommendations</h3>
+               <p>Use onboarding answers and course activity to surface classes that fit your academic direction.</p>
+            </li>
+         </ul>
       </div>
    </section>
 
-   <!------Facilities------>
-   <section class="facilities">
-      <h1>Our Resources</h1>
-      <p>Match Your Learning Goals With Our Resources</p>
-
-      <div class="row">
-         <div class="facilities-col">
-            <img src="./src/assets/images/library.png" alt="Library" />
-            <h3>
-               <center>World Class Library</center>
-            </h3>
-            <p>
-               <center>Unlock Your Potential With Intelligent Learning</center>
+   <section id="how">
+      <div class="section-inner split">
+         <div>
+            <h2 class="section-title">How it works</h2>
+            <p class="section-text">
+               The flow stays simple: answer a few questions, explore your options, and let the app narrow things down.
             </p>
          </div>
 
-         <div class="facilities-col">
-            <img src="./src/assets/images/campuslife.jpg" alt="Playground" />
-            <h3>
-               <center>Modern Learning Spaces</center>
-            </h3>
-            <p>
-               <center>Unlock Your Potential With Intelligent Learning</center>
-            </p>
-         </div>
-
-         <div class="facilities-col">
-            <img src="./src/assets/images/learningspace.png" alt="Cafeteria" />
-            <h3>
-               <center>Supportive Community</center>
-            </h3>
-            <p>
-               <center>Unlock Your Potential With Intelligent Learning</center>
-            </p>
-         </div>
-      </div>
-   </section>
-
-   <!--------testimonials------->
-   <section class="testimonials">
-      <h1>What Our Students Say</h1>
-      <p>Unlock Your Potential With Intelligent Learning</p>
-
-      <div class="row">
-         <div class="testimonial-col">
-            <img src="./src/assets/images/std2.png" alt="Student Jane Doe" />
-            <div>
-               <p>Unlock Your Potential With Intelligent Learning</p>
-               <h3>Jane Doe</h3>
-               <i class="fa-solid fa-star"></i>
-               <i class="fa-solid fa-star"></i>
-               <i class="fa-solid fa-star"></i>
-               <i class="fa-solid fa-star"></i>
-               <i class="fa-solid fa-star"></i>
+         <div class="steps">
+            <div class="step">
+               <div class="step-number">1</div>
+               <div>
+                  <h3>Complete onboarding</h3>
+                  <p>Pick your main interest area and refine it with a few follow-up questions.</p>
+               </div>
             </div>
-         </div>
 
-         <div class="testimonial-col">
-            <img src="./src/assets/images/std1.png" alt="Student John Smith" />
-            <div>
-               <p>Unlock Your Potential With Intelligent Learning</p>
-               <h3>John Smith</h3>
-               <i class="fa-solid fa-star"></i>
-               <i class="fa-solid fa-star"></i>
-               <i class="fa-solid fa-star"></i>
-               <i class="fa-solid fa-star"></i>
-               <i class="fa-solid fa-star"></i>
+            <div class="step">
+               <div class="step-number">2</div>
+               <div>
+                  <h3>Explore and save courses</h3>
+                  <p>Preview classes, add them to your list, and track what you plan to take.</p>
+               </div>
+            </div>
+
+            <div class="step">
+               <div class="step-number">3</div>
+               <div>
+                  <h3>See personalized recommendations</h3>
+                  <p>Use your interests and course history to surface courses that fit your profile.</p>
+               </div>
             </div>
          </div>
       </div>
    </section>
 
-   <!------- Footer -------->
-   <section class="footer">
-      <h1><b>About Us</b></h1>
-      <p>
-         Reach out to us to learn more about how<br />
-         EduGenie can help better your education
-      </p>
-      <div class="icons">
-         <i class="fa-brands fa-facebook" aria-label="Facebook"></i>
-         <i class="fa-brands fa-instagram" aria-label="Instagram"></i>
-         <i class="fa-solid fa-envelope" aria-label="Email"></i>
+   <section class="cta" id="start">
+      <div class="section-inner">
+         <h2>Start planning with more direction.</h2>
+         <p>
+            Take the onboarding questionnaire, explore your course options, and build a more focused academic path.
+         </p>
+         <button class="btn btn-primary" id="getstarted-btn">Begin Now <i
+               class="fa-solid fa-arrow-right-to-bracket"></i></button>
       </div>
    </section>
 
+   <footer>
+      © 2026 EduGenie
+   </footer>
    <script>
-      var navLinks = document.getElementById("navLinks");
+      const register_btn = document.getElementById("start-ob-btn");
+      const getstarted_btn = document.getElementById("getstarted-btn");
+      const login_btn = document.getElementById("login-btn");
 
-      function showMenu() {
-         navLinks.style.right = "0";
-      }
-      function hideMenu() {
-         navLinks.style.right = "-200px";
-      }
+      login_btn.addEventListener("click", () => {
+         window.location.href = '/pages/login.html';
+      });
+
+      register_btn.addEventListener("click", () => {
+         window.location.href = '/pages/signup.html';
+      });
+
+      getstarted_btn.addEventListener("click", () => {
+         window.location.href = '/pages/signup.html';
+      });
+
+
    </script>
+
 </body>
+
 
 </html>

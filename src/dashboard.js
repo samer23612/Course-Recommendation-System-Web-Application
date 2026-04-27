@@ -7,9 +7,10 @@
 */
 
 import { require_login, auth_logout } from "./firebase/firebase_auth";
-import { initialize_catalog, render_courses } from "./courselist";
+import { all_courses, all_courses_list, initialize_catalog, render_courses } from "./courselist";
 import { FB_AUTH } from "./firebase/firebase_init";
 import { FS_get_user } from "./firebase/firebase_store";
+import { getRecommendedCourseRefs } from "./recommendationlogic";
 
 export let DASH_USER_DATA;
 
@@ -32,12 +33,17 @@ export async function update_dashboard() {
    const courses_inlist = document.getElementById("courses-inlist");
 
    DASH_USER_DATA = await FS_get_user(FB_AUTH.currentUser.uid); /* Global authed-user data */
+   const recommend_courses = getRecommendedCourseRefs(all_courses_list, DASH_USER_DATA);
+
 
    /* Set user cards */
    completed_courses_stat.textContent = DASH_USER_DATA.courses.completed.length;
    enrolled_courses_stat.textContent = DASH_USER_DATA.courses.enrolled.length;
-   credithours_stat.textContent = DASH_USER_DATA.courses.enrolled.length * 2;
    courses_inlist.textContent = DASH_USER_DATA.courses.todo.length;
+   credithours_stat.textContent = DASH_USER_DATA.courses.completed.reduce(
+      (sum, course) => sum + (all_courses.get(course).credits || 0),
+      0
+   );
 
    /* Enrolled course list */
    if (DASH_USER_DATA.courses.enrolled.length > 0) {
@@ -69,6 +75,23 @@ export async function update_dashboard() {
                <h2>Start Your Learning Journey</h2>
                <p>You haven't enrolled in any courses yet. Browse our catalog and find the perfect course for you.</p>
             </div>`;
+   }
+
+   if (DASH_USER_DATA.courses.completed.length > 0) {
+      const completed_section = document.getElementById("completed-section");
+      completed_section.innerHTML = `<div class="courses" id="completed-course-list"> </div>`;
+
+      render_courses(DASH_USER_DATA.courses.completed, "completed-course-list");
+   } else {
+      const completed_section = document.getElementById("completed-section");
+      completed_section.innerHTML = `<h3>Havent completed any courses yet? Lets change that!</h3>`;
+   }
+
+   if (recommend_courses.length > 0) {
+      const recommended_section = document.getElementById("recommended-courses");
+      recommended_section.innerHTML = '<div class="courses" id="recommended-course-list"> </div>';
+
+      render_courses(recommend_courses, "recommended-course-list");
    }
 }
 

@@ -145,3 +145,8 @@
 .preview-information.card button.remove {
    background-color: var(--button-remove-action);
 }
+
+
+.preview-information.card button.complete {
+   background-color: var(--button-complete-action);
+}

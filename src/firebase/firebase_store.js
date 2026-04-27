@@ -32,17 +32,22 @@ export async function create_user_entry(user_credentials) {
       role: USER_ROLE.USER,
       name: user.displayName,
       email: user.email,
-      preferences: {
-         first_interest: "",
-         second_interest: "",
-         hours: ""
-      },
       courses: {
          enrolled: [],
          todo: [],
          completed: []
       }
    });
+}
+
+export async function FS_add_preferences(user_uid, preferences) {
+   try {
+      await updateDoc(doc(FB_FIRESTORE, "users", user_uid), {
+         on_boarding: preferences
+      });
+   } catch (error) {
+      alert(error);
+   }
 }
 
 /* Gets the user data for use */

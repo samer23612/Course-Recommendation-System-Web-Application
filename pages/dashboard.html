@@ -12,7 +12,7 @@
    <link rel="stylesheet" href="/src/styles/dashboardpopup.css">
    <script src="https://kit.fontawesome.com/0189f52677.js" crossorigin="anonymous"></script>
 
-   <title>Dashboard</title>
+   <title>EduGenir - Dashboard</title>
 </head>
 
 <body>
@@ -40,7 +40,7 @@
 
       <div class="preview-content">
          <div class="preview-information text">
-            <ul class="user-course-stats">
+            <ul class="user-course-stats" id="user-course-stats">
                <li><i class="fa-solid fa-spinner"></i> Enrolled</li>
                <li><i class="fa-solid fa-check"></i> Complete</li>
                <li><i class="fa-solid fa-x"></i> Incomplete</li>
@@ -57,10 +57,12 @@
 
          <div class="preview-information card">
             <img src="/src/assets/images/campuslife.jpg" alt="" id="image-preview">
-            <button class="view-course-btn add" id="popup-course-enroll">Enroll <i
-                  class="fa-solid fa-angle-right"></i></button>
-            <button class="view-course-btn add" id="popup-course-todoadd">Add To List <i
-                  class="fa-solid fa-angle-right"></i></button>
+            <div id="preview-buttons">
+               <button class="view-course-btn add" id="popup-course-enroll">Enroll <i
+                     class="fa-solid fa-angle-right"></i></button>
+               <button class="view-course-btn add" id="popup-course-todoadd">Add To List <i
+                     class="fa-solid fa-angle-right"></i></button>
+            </div>
 
 
             <!-- <h1 id="popup-course-name"></h1> -->
@@ -105,7 +107,7 @@
          <h2>Recommended For You</h2>
          <p>Courses we've recommended to you!</p>
 
-         <div class="recommended-courses">
+         <div class="recommended-courses" id="recommended-courses">
             <div class="start-today" id="recommend-text">
                <h2>Personalize Your Course Selection</h2>
                <p>Take our short questionnaire to get recommendations of courses you may be interested in!</p>
@@ -137,9 +139,9 @@
 
 
          <h2>Completed Courses</h2>
-         <p>Courses you've marked as completed. Yay!!</p>
+         <p>Courses you've marked as completed.</p>
 
-         <div class="todo-section" id="todo-section">
+         <div class="completed-section" id="completed-section">
             <h3>Havent completed any courses yet? Lets change that!</h3>
          </div>
 

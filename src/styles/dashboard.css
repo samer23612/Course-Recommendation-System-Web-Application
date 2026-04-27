@@ -20,6 +20,7 @@
    --overlay-background: rgba(255, 255, 255, 0.6);
    --button-add-action: #69dd58;
    --button-remove-action: rgb(190, 64, 64);
+   --button-complete-action: rgb(113, 92, 251);
 }
 
 /* DARK MODE */
@@ -43,6 +44,7 @@
    --overlay-background: rgba(0, 0, 0, .4);
    --button-add-action: #429d34;
    --button-remove-action: rgb(190, 64, 64);
+   --button-complete-action: rgb(113, 92, 251);
 }
 
 
@@ -69,7 +71,10 @@ html body {
    height: 100%;
    margin: 0;
    background-image: var(--bg-primary);
+
+
 }
+
 
 /* ----- FOR CHANIGN TABS ------*/
 .tab-content {
@@ -272,7 +277,7 @@ nav .active {
 .courses .card:hover {
    transition: ease-in-out .2s all;
    cursor: pointer;
-   border: 1.3px solid var(--border-hover);
+   border: 1.2px solid var(--border-hover);
 }
 
 .courses .card h2 {
